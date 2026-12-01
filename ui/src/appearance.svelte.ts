@@ -1,14 +1,21 @@
 import {
   SHAPES_STORED,
   DEFAULT_SHAPE,
+  DEFAULT_LAYOUT,
+  DEFAULT_LIGHT,
+  LAYOUTS,
+  LIGHT_STORED,
   RAINBOW,
   applyRainbow,
   cacheAppearance,
   rainbowState,
   SYSTEM_ACCENT,
+  type Layout,
+  type Light,
   type Motion,
   type Shape,
 } from '@glimstone/core/appearance'
+import { DEFAULT_GLYPHS, GLYPH_STYLES, type GlyphStyle } from '@glimstone/core/glyphStyle'
 import { getLabelMode, type LabelMode } from '@glimstone/core/controls'
 import { cacheTheme, cachedThemePref, type ThemePref } from './theme'
 import { storedDisco, storedMotion } from './looks'
@@ -23,10 +30,18 @@ const HEX_RE = /^#[0-9a-fA-F]{6}$/
 // tabs first, then one colour for each selector of the Look card.
 export const HUE_OFFSET = { tabs: 0, theme: 4, shape: 5, motion: 6, labels: 7 }
 
-function readCached(): { shape?: string; accent?: string } {
+interface Cached {
+  shape?: string
+  accent?: string
+  light?: string
+  glyphs?: string
+  layout?: string
+}
+
+function readCached(): Cached {
   try {
     const raw = localStorage.getItem(APPEARANCE_CACHE_KEY)
-    return raw ? (JSON.parse(raw) as { shape?: string; accent?: string }) : {}
+    return raw ? (JSON.parse(raw) as Cached) : {}
   } catch {
     return {}
   }
@@ -39,6 +54,9 @@ export const look = $state({
   // '' means no custom accent: cacheAppearance needs a string, and applying ''
   // clears the override. SYSTEM_ACCENT follows the system's colour.
   accent: cached.accent && (HEX_RE.test(cached.accent) || cached.accent === SYSTEM_ACCENT) ? cached.accent : '',
+  light: LIGHT_STORED.includes(cached.light as Light) ? (cached.light as Light) : DEFAULT_LIGHT,
+  glyphs: GLYPH_STYLES.includes(cached.glyphs as GlyphStyle) ? (cached.glyphs as GlyphStyle) : DEFAULT_GLYPHS,
+  layout: LAYOUTS.includes(cached.layout as Layout) ? (cached.layout as Layout) : DEFAULT_LAYOUT,
   theme: cachedThemePref() as ThemePref,
   motion: storedMotion() as Motion,
   labelMode: getLabelMode('buttons') as LabelMode,
@@ -50,14 +68,16 @@ export const look = $state({
 export const eggs = $state({
   leaf: look.shape === 'leaf',
   storm: look.motion === 'storm',
+  stone: look.light === 'stone',
   disco: look.disco,
 })
 export const leafTaps = { taps: 0 }
 export const stormTaps = { taps: 0 }
+export const stoneTaps = { taps: 0 }
 export const discoTaps = { taps: 0, last: 0 }
 
 export function persist(): void {
-  cacheAppearance(look.shape, look.accent, rainbowState())
+  cacheAppearance(look.shape, look.accent, rainbowState(), undefined, look.light, look.glyphs, look.layout)
   cacheTheme(look.theme)
 }
 
@@ -73,9 +93,11 @@ export function rotateOnVisit(): void {
 export function leaveLook(): void {
   eggs.leaf = look.shape === 'leaf'
   eggs.storm = look.motion === 'storm'
+  eggs.stone = look.light === 'stone'
   eggs.disco = look.disco
   leafTaps.taps = 0
   stormTaps.taps = 0
+  stoneTaps.taps = 0
 }
 
 let wipeTimer: number | undefined

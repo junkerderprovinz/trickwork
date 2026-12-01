@@ -25,7 +25,7 @@
       .map(([prop, value]) => `${prop}: ${value}`)
       .join('; '),
   )
-  const className = $derived(`glim-card glim-section glim-notch-card glim-hue ${extra}`.trim())
+  const className = $derived(`glim-card section-card glim-notch-card glim-hue ${extra}`.trim())
 
   onMount(() => {
     if (mount && el) mount(el)

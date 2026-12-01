@@ -1,13 +1,38 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { FieldRow, Selector, Toggle } from '@glimstone/svelte'
-  import { SHAPES, MOTION_LEVELS, applyShape, leafTap, stormTap, type Motion, type Shape } from '@glimstone/core/appearance'
+  import {
+    LAYOUTS,
+    LIGHT_LEVELS,
+    MOTION_LEVELS,
+    SHAPES,
+    applyLayout,
+    applyLight,
+    applyShape,
+    leafTap,
+    stoneTap,
+    stormTap,
+    type Layout,
+    type Light,
+    type Motion,
+    type Shape,
+  } from '@glimstone/core/appearance'
+  import { GLYPH_STYLES, applyGlyphs, type GlyphStyle } from '@glimstone/core/glyphStyle'
   import { LABEL_MODES, setLabelMode, type LabelMode } from '@glimstone/core/controls'
   import { applyOled, darkShowing, oledRefusal, storedOled, watchDarkShowing } from '@glimstone/core/theme'
   import LanguagePicker from './LanguagePicker.svelte'
-  import { eggs, leafTaps, look, persist, stormTaps } from './appearance.svelte'
+  import { eggs, leafTaps, look, persist, stoneTaps, stormTaps } from './appearance.svelte'
   import { svgSnippet, tr } from './live.svelte'
-  import { LABEL_GLYPHS, MOTION_GLYPHS, segmentGlyph, SHAPE_GLYPHS, THEME_GLYPHS } from './icons'
+  import {
+    GLYPH_STYLE_GLYPHS,
+    LABEL_GLYPHS,
+    LAYOUT_GLYPHS,
+    LIGHT_GLYPHS,
+    MOTION_GLYPHS,
+    segmentGlyph,
+    SHAPE_GLYPHS,
+    THEME_GLYPHS,
+  } from './icons'
   import type { TranslationKey } from './i18n'
   import { setMotion } from './looks'
   import { applyTheme, type ThemePref } from './theme'
@@ -23,6 +48,20 @@
     subtle: 'appearance.motionSubtle',
     wild: 'appearance.motionWild',
     storm: 'appearance.motionStorm',
+  }
+  const LIGHT_KEYS: Record<Light, TranslationKey> = {
+    off: 'appearance.lightOff',
+    edge: 'appearance.lightEdge',
+    glow: 'appearance.lightGlow',
+    stone: 'appearance.lightStone',
+  }
+  const GLYPH_STYLE_KEYS: Record<GlyphStyle, TranslationKey> = {
+    filled: 'appearance.glyphsFilled',
+    line: 'appearance.glyphsLine',
+  }
+  const LAYOUT_KEYS: Record<Layout, TranslationKey> = {
+    cards: 'appearance.layoutCards',
+    flat: 'appearance.layoutFlat',
   }
   const LABEL_KEYS: Record<LabelMode, TranslationKey> = {
     text: 'appearance.labelText',
@@ -49,6 +88,15 @@
       glyph: glyph(MOTION_GLYPHS[m]),
     })),
   )
+  const lights = $derived(
+    (look.light === 'stone' || eggs.stone ? [...LIGHT_LEVELS, 'stone' as const] : LIGHT_LEVELS).map((l) => ({
+      id: l,
+      label: tr(LIGHT_KEYS[l]),
+      glyph: glyph(LIGHT_GLYPHS[l]),
+    })),
+  )
+  const glyphStyles = $derived(GLYPH_STYLES.map((g) => ({ id: g, label: tr(GLYPH_STYLE_KEYS[g]), glyph: glyph(GLYPH_STYLE_GLYPHS[g]) })))
+  const layouts = $derived(LAYOUTS.map((l) => ({ id: l, label: tr(LAYOUT_KEYS[l]), glyph: glyph(LAYOUT_GLYPHS[l]) })))
   const labels = $derived(LABEL_MODES.map((m) => ({ id: m, label: tr(LABEL_KEYS[m]), glyph: glyph(LABEL_GLYPHS[m]) })))
 
   function pickTheme(theme: ThemePref): void {
@@ -57,29 +105,43 @@
     persist()
   }
 
-  function pickShape(shape: Shape): void {
+  // A run of taps on the chosen shape finds the leaf, on the chosen motion the
+  // storm, and on the chosen light the stone. The selector reports a tap on its
+  // chosen segment as a change to that segment, so the taps are counted where
+  // the change arrives, before it lands.
+  function pickShape(tapped: Shape): void {
+    const shape = leafTap(leafTaps, tapped, look.shape) ?? tapped
+    if (shape === 'leaf') eggs.leaf = true
     look.shape = shape
     applyShape(shape)
     persist()
   }
 
-  // A run of taps on the chosen shape finds the leaf, and on the chosen motion
-  // the storm.
-  function tapShape(tapped: Shape): void {
-    if (!leafTap(leafTaps, tapped, look.shape)) return
-    eggs.leaf = true
-    pickShape('leaf')
+  function pickLight(tapped: Light): void {
+    const light = stoneTap(stoneTaps, tapped, look.light) ?? tapped
+    if (light === 'stone') eggs.stone = true
+    look.light = light
+    applyLight(light)
+    persist()
   }
 
-  function pickMotion(motion: Motion): void {
+  function pickGlyphs(style: GlyphStyle): void {
+    look.glyphs = style
+    applyGlyphs(style)
+    persist()
+  }
+
+  function pickLayout(layout: Layout): void {
+    look.layout = layout
+    applyLayout(layout)
+    persist()
+  }
+
+  function pickMotion(tapped: Motion): void {
+    const motion = stormTap(stormTaps, tapped, look.motion) ?? tapped
+    if (motion === 'storm') eggs.storm = true
     look.motion = motion
     setMotion(motion)
-  }
-
-  function tapMotion(tapped: Motion): void {
-    if (!stormTap(stormTaps, tapped, look.motion)) return
-    eggs.storm = true
-    pickMotion('storm')
   }
 
   function pickLabels(mode: LabelMode): void {
@@ -122,12 +184,21 @@
     />
   </FieldRow>
   <FieldRow label={tr('appearance.shape')}>
-    <Selector items={shapes} value={look.shape} onChange={pickShape} onPress={tapShape} inline />
+    <Selector items={shapes} value={look.shape} onChange={pickShape} inline />
+  </FieldRow>
+  <FieldRow label={tr('appearance.lighting')} hint={tr('appearance.lightingHint')}>
+    <Selector items={lights} value={look.light} onChange={pickLight} inline />
+  </FieldRow>
+  <FieldRow label={tr('appearance.glyphs')} hint={tr('appearance.glyphsHint')}>
+    <Selector items={glyphStyles} value={look.glyphs} onChange={pickGlyphs} inline />
   </FieldRow>
   <FieldRow label={tr('appearance.motion')} hint={tr('appearance.motionHint')}>
-    <Selector items={motions} value={look.motion} onChange={pickMotion} onPress={tapMotion} inline />
+    <Selector items={motions} value={look.motion} onChange={pickMotion} inline />
   </FieldRow>
   <FieldRow label={tr('appearance.labels')} hint={tr('appearance.labelsHint')}>
     <Selector items={labels} value={look.labelMode} onChange={pickLabels} inline />
+  </FieldRow>
+  <FieldRow label={tr('appearance.layout')}>
+    <Selector items={layouts} value={look.layout} onChange={pickLayout} inline />
   </FieldRow>
 </div>

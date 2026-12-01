@@ -17,6 +17,8 @@ import {
   IconExport,
   IconExternalLink,
   IconGear,
+  IconGlyphsFilled,
+  IconGlyphsLine,
   IconGrip,
   IconImport,
   IconInfo,
@@ -24,6 +26,12 @@ import {
   IconLabelReactive,
   IconLabelText,
   IconLabelTextGlyph,
+  IconLayoutCards,
+  IconLayoutFlat,
+  IconLightEdge,
+  IconLightGlow,
+  IconLightOff,
+  IconLightStone,
   IconMoon,
   IconMotionOff,
   IconMotionStorm,
@@ -219,6 +227,9 @@ export function iconInfoTab(): string {
 export const THEME_GLYPHS = { dark: IconMoon, light: IconSun, system: IconThemeSystem }
 export const SHAPE_GLYPHS = { round: IconCornerRound, soft: IconCornerSoft, square: IconCornerSquare, leaf: IconCornerLeaf }
 export const MOTION_GLYPHS = { off: IconMotionOff, subtle: IconMotionSubtle, wild: IconMotionWild, storm: IconMotionStorm }
+export const LIGHT_GLYPHS = { off: IconLightOff, edge: IconLightEdge, glow: IconLightGlow, stone: IconLightStone }
+export const GLYPH_STYLE_GLYPHS = { filled: IconGlyphsFilled, line: IconGlyphsLine }
+export const LAYOUT_GLYPHS = { cards: IconLayoutCards, flat: IconLayoutFlat }
 export const LABEL_GLYPHS = {
   text: IconLabelText,
   textGlyph: IconLabelTextGlyph,

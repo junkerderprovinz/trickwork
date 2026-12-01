@@ -114,7 +114,7 @@
     if (desktop) listenForUpdates()
     // Every card heading is its section badge, and in the reactive rainbow
     // mode it lights up while the pointer is anywhere in its card.
-    for (const heading of root.querySelectorAll('.glim-section > .glim-eyebrow, .glim-section > .eyebrow-row')) {
+    for (const heading of root.querySelectorAll('.section-card > .glim-eyebrow, .section-card > .eyebrow-row')) {
       heading.classList.add('glim-hue', 'glim-notch-hue')
     }
     showTab()

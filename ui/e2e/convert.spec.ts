@@ -244,7 +244,7 @@ test('the brand bar spans the Import and Crop cards: logo, name and claim in a r
   const row = await box('.app-primary-row')
   expect(bar.x).toBe(row.x)
   expect(bar.x + bar.width).toBe(row.x + row.width)
-  expect(row.y - (bar.y + bar.height)).toBe(40)
+  expect(row.y - (bar.y + bar.height)).toBe(32)
 
   const logo = await box('.brand-bar .app-brand-logo')
   const name = await box('.app-brand-name')
@@ -1084,25 +1084,25 @@ test('under the window bar the page scrolls in a region that starts at the bar',
   expect((await bar.boundingBox())!.y).toBe(0)
 })
 
-test('a neutral, a subtle and a zoom button light to the hover colour under the pointer', async ({ page }) => {
+test('a neutral button lights to the raised hover colour, a subtle and a zoom button to the hover colour', async ({ page }) => {
   await page.goto('/')
   await page.locator('input[type="file"][accept="image/*"]').setInputFiles(path.join(__dirname, 'fixtures', 'small.png'))
   await expect(page.locator('canvas.preview-canvas')).toBeVisible()
 
-  for (const button of [
-    settingsButton(page),
-    page.getByRole('button', { name: 'Export active image as TXT' }),
-    page.getByRole('button', { name: 'Zoom in' }),
-  ]) {
+  for (const [button, token] of [
+    [settingsButton(page), '--hover-raised'],
+    [page.getByRole('button', { name: 'Export active image as TXT' }), '--hover'],
+    [page.getByRole('button', { name: 'Zoom in' }), '--hover'],
+  ] as const) {
     // The probe sits beside the button, so a rainbow position's hue reaches it too.
-    const hover = await button.evaluate((el) => {
+    const hover = await button.evaluate((el, token) => {
       const probe = document.createElement('span')
-      probe.style.backgroundColor = 'var(--hover)'
+      probe.style.backgroundColor = `var(${token})`
       el.parentElement!.append(probe)
       const colour = getComputedStyle(probe).backgroundColor
       probe.remove()
       return colour
-    })
+    }, token)
     await button.hover()
     await expect.poll(() => button.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(hover)
   }
@@ -1142,10 +1142,77 @@ test('the Look tab holds a Look card and a Colours card, every setting in a fiel
   await expect(cards.nth(1).locator('.glim-eyebrow')).toHaveText('Colours')
 
   const names = (card: number) => cards.nth(card).locator('.glim-field-row > .glim-field-row-name')
-  await expect(names(0)).toHaveText(['Language', 'Theme', 'OLED', 'Shape', 'Animations', 'Labels'])
+  await expect(names(0)).toHaveText(['Language', 'Theme', 'OLED', 'Shape', 'Lighting', 'Icons', 'Animations', 'Labels', 'Layout'])
   await expect(names(1)).toHaveText(['Accent', 'Rainbow mode'])
   await expect(page.locator('.settings-view .setting-row, .switch-row')).toHaveCount(0)
 })
+
+function lookRow(page: import('@playwright/test').Page, name: string) {
+  return page.locator('.settings-card:visible .glim-field-row').filter({ has: page.getByText(name, { exact: true }) })
+}
+
+test('Lighting, Icons and Layout set the page and come back after a reload', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await settingsButton(page).click()
+  await settingsTab(page, 'Look').click()
+  const root = page.locator('html')
+  await expect(root).toHaveAttribute('data-light', 'edge')
+  await expect(root).toHaveAttribute('data-glyphs', 'filled')
+  await expect(root).toHaveAttribute('data-layout', 'cards')
+
+  await lookRow(page, 'Lighting').getByRole('tab', { name: 'Glow' }).click()
+  await lookRow(page, 'Icons').getByRole('tab', { name: 'Line' }).click()
+  await lookRow(page, 'Layout').getByRole('tab', { name: 'Without cards' }).click()
+  await expect(root).toHaveAttribute('data-light', 'glow')
+  await expect(root).toHaveAttribute('data-glyphs', 'line')
+  await expect(root).toHaveAttribute('data-layout', 'flat')
+
+  // Every glyph shows its line drawing, and a card lies on the ground.
+  const tabGlyph = page.getByRole('tablist', { name: 'Settings section' }).locator('svg').first()
+  await expect(tabGlyph.locator('.glim-glyph-line')).toBeVisible()
+  await expect(tabGlyph.locator('.glim-glyph-filled')).toBeHidden()
+  const card = page.locator('.settings-card:visible').first()
+  expect(await card.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+
+  await page.reload()
+  await expect(root).toHaveAttribute('data-light', 'glow')
+  await expect(root).toHaveAttribute('data-glyphs', 'line')
+  await expect(root).toHaveAttribute('data-layout', 'flat')
+  await settingsButton(page).click()
+  await settingsTab(page, 'Look').click()
+  await expect(lookRow(page, 'Lighting').getByRole('tab', { name: 'Glow' })).toHaveAttribute('aria-selected', 'true')
+  await expect(lookRow(page, 'Icons').getByRole('tab', { name: 'Line' })).toHaveAttribute('aria-selected', 'true')
+  await expect(lookRow(page, 'Layout').getByRole('tab', { name: 'Without cards' })).toHaveAttribute('aria-selected', 'true')
+})
+
+for (const egg of [
+  { row: 'Shape', chosen: 'Square', other: 'Soft', found: 'Leaf', attribute: 'data-shape', value: 'leaf' },
+  { row: 'Animations', chosen: 'Wild', other: 'Subtle', found: 'Storm', attribute: 'data-motion', value: 'storm' },
+  { row: 'Lighting', chosen: 'Glow', other: 'Edge', found: 'Stone', attribute: 'data-light', value: 'stone' },
+]) {
+  test(`five more taps on ${egg.chosen} find ${egg.found}, offered only while chosen or while the Look tab stays open`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await settingsButton(page).click()
+    await settingsTab(page, 'Look').click()
+    const row = lookRow(page, egg.row)
+    await expect(row.getByRole('tab', { name: egg.found })).toHaveCount(0)
+
+    const chosen = row.getByRole('tab', { name: egg.chosen })
+    for (let i = 0; i < 5; i++) await chosen.click()
+    await expect(page.locator('html')).not.toHaveAttribute(egg.attribute, egg.value)
+    await chosen.click()
+    await expect(page.locator('html')).toHaveAttribute(egg.attribute, egg.value)
+    await expect(row.getByRole('tab', { name: egg.found })).toHaveAttribute('aria-selected', 'true')
+
+    await row.getByRole('tab', { name: egg.other }).click()
+    await expect(row.getByRole('tab', { name: egg.found })).toHaveCount(1)
+    await settingsTab(page, 'General').click()
+    await settingsTab(page, 'Look').click()
+    await expect(row.getByRole('tab', { name: egg.found })).toHaveCount(0)
+  })
+}
 
 test('a selector strip in the settings is as tall as a GlimStone button, like in the sibling apps', async ({ page }) => {
   await page.goto('/')
