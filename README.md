@@ -132,7 +132,7 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 <br>
 
 <p align="center">
-  <img src=".github/assets/screenshots/desktop-settings.png" alt="The Look tab of TrickWork's settings with shape, theme, animations, labels and rainbow colours" width="100%">
+  <img src=".github/assets/screenshots/desktop-settings.png" alt="The Look tab of TrickWork's settings with shape, theme, lighting, icons, animations, labels, layout and rainbow colours" width="100%">
   <br><em>In Settings you pick the shape, the theme, the accent colour and one of 26 languages.</em>
 </p>
 
