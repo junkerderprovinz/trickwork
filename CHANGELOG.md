@@ -2,6 +2,14 @@
 
 All notable changes to TrickWork are documented here.
 
+## 1.8.4 - 2026-12-05
+
+TrickWork 1.8.4 changes only how the Flatpak is built. The app itself is the same as in 1.8.3.
+
+### 🐛 Fixed
+
+- The Flatpak build installs its own copy of the GNOME SDK, so an SDK update on Flathub can't stop a release from shipping its Flatpak.
+
 ## 1.8.3 - 2026-12-05
 
 TrickWork takes Lightning donations and follows GlimStone 5.0.5. Its installer and uninstaller come from PommelPorter 1.3.0.

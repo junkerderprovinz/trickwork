@@ -71,6 +71,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.8.4" date="2026-12-05">
+      <description>
+        <p>The Flatpak build installs its own copy of the GNOME SDK, so an SDK update on Flathub can't hold back the Flatpak.</p>
+      </description>
+      <url type="details">https://github.com/junkerderprovinz/trickwork/releases/tag/v1.8.4</url>
+    </release>
     <release version="1.8.3" date="2026-12-05">
       <description>
         <p>TrickWork takes Lightning donations, shows each coin in the crypto window as a tile with its logo, and follows GlimStone 5.0.5.</p>
