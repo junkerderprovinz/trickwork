@@ -1343,8 +1343,3 @@ button:active:not(:disabled) {
   flex-direction: column;
   gap: 0.4rem;
 }
-
-.donate-qr svg {
-  display: block;
-  border-radius: var(--radius-control);
-}

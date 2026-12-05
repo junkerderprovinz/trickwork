@@ -727,7 +727,7 @@ test('the About card opens the crypto window, which shows the picked coin and cl
   const window = page.getByRole('dialog')
   await expect(window).toBeVisible()
   await expect(window.locator('.glim-give-address')).toHaveText(/^bc1q/)
-  await window.getByRole('option', { name: 'Solana (SOL)' }).click()
+  await window.getByRole('option', { name: 'SOL, Solana' }).click()
   await expect(window.locator('.glim-give-address')).toHaveText('GrTyhSbZVArdaZAr3TqWDrkEGahomLtNZJ41qPLm3dHd')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)

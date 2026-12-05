@@ -3,7 +3,7 @@
     {
       "name": "ui",
       "mode": "npm",
-      "version": "5.0.3",
+      "version": "5.0.5",
       "package": "ui/package.json"
     }
   ]

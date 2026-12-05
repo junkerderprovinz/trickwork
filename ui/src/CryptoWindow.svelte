@@ -1,8 +1,7 @@
 <script lang="ts">
   import { CryptoDonateDialog, type CryptoCoin, type CryptoNetwork } from '@glimstone/svelte'
-  import { COIN_MARKS, COIN_TILES, CRYPTO_COINS, markSvg } from './donate'
+  import { COIN_TILES, CRYPTO_COINS } from './donate'
   import { tr } from './live.svelte'
-  import { qrSvg } from './qr'
   import { showToast } from './toast'
   import { stackOnMount } from './windows.svelte'
 
@@ -35,15 +34,6 @@
   }
 </script>
 
-{#snippet qr(address: string)}
-  <div class="donate-qr">{@html qrSvg(address, 176)}</div>
-{/snippet}
-
-{#snippet mark(c: CryptoCoin)}
-  {@const own = COIN_MARKS[c.id]}
-  {#if own}{@html markSvg(own).replace('width="14" height="14"', 'width="22" height="22"')}{/if}
-{/snippet}
-
 <CryptoDonateDialog
   bind:ref
   {coins}
@@ -51,8 +41,6 @@
   {network}
   onPick={pick}
   onCopy={copy}
-  renderQr={qr}
-  renderMark={mark}
   text={{
     title: tr('about.cryptoTitle'),
     appeal: tr('about.donateAppeal'),
