@@ -44,6 +44,8 @@ const EVM = '0xFF6726C5bd76C8FD6b6bE7Ea5CEd4621fde5e841'
 const SOL = 'GrTyhSbZVArdaZAr3TqWDrkEGahomLtNZJ41qPLm3dHd'
 const SUI = '0xa76677f71d107c9a957c2d1814b68027cbd4ad9dbf28d911a97fad5d2fc3a414'
 const XRP = 'rwMK2nXqChT4JYWVypMypnpctDcM9jgWmG'
+/** A Lightning address (LUD-16): the donor's wallet asks this domain for an invoice. */
+const LN = 'junkerderprovinz@cake.cash'
 
 const ETHEREUM = { id: 'ethereum', name: 'Ethereum', address: EVM }
 const BASE = { id: 'base', name: 'Base', address: EVM }
@@ -52,7 +54,15 @@ const BSC = { id: 'bsc', name: 'BNB Smart Chain', address: EVM }
 const SOLANA = { id: 'solana', name: 'Solana', address: SOL }
 
 export const CRYPTO_COINS: CryptoCoin[] = [
-  { id: 'btc', symbol: 'BTC', name: 'Bitcoin', networks: [{ id: 'bitcoin', name: 'Bitcoin', address: BTC }] },
+  {
+    id: 'btc',
+    symbol: 'BTC',
+    name: 'Bitcoin',
+    networks: [
+      { id: 'bitcoin', name: 'Bitcoin', address: BTC },
+      { id: 'lightning', name: 'Lightning', address: LN },
+    ],
+  },
   // Native ETH only. ETH on BNB Smart Chain is a bridged token.
   { id: 'eth', symbol: 'ETH', name: 'Ethereum', networks: [ETHEREUM, BASE, OPTIMISM] },
   { id: 'usdt', symbol: 'USDT', name: 'Tether', networks: [ETHEREUM, BSC, SOLANA] },
