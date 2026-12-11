@@ -1,69 +1,15 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-  import { FieldRow, InfoBubble, Toggle, useRainbow } from '@glimstone/svelte'
-  import {
-    ACCENTS,
-    RAINBOW,
-    DEFAULT_ACCENT,
-    applyAccent,
-    applyRainbow,
-    contrastOn,
-    rainbowState,
-    subscribeSystemAccent,
-    systemAccent,
-    SYSTEM_ACCENT,
-  } from '@glimstone/core/appearance'
+  import { AccentChoice, FieldRow, InfoBubble, Toggle, ToneChoice, useRainbow } from '@glimstone/svelte'
+  import { RAINBOW, DEFAULT_ACCENT, applyAccent, applyRainbow, applyTone, rainbowState } from '@glimstone/core/appearance'
   import { applyDisco, discoTap } from '@glimstone/core/disco'
   import { openColorPickerPopover } from '@glimstone/core/colorPicker'
   import { discoTaps, eggs, look, persist, wipeColours } from './appearance.svelte'
-  import { tr } from './live.svelte'
-  import { iconAccentSystem, iconReset } from './icons'
-  import type { TranslationKey } from './i18n'
+  import { tr, words } from './live.svelte'
+  import { iconReset } from './icons'
   import { storeDisco } from './looks'
 
-  const ACCENT_KEYS: Record<string, TranslationKey> = {
-    Sunflower: 'appearance.accentSunflower',
-    Blue: 'appearance.accentBlue',
-    Green: 'appearance.accentGreen',
-    Red: 'appearance.accentRed',
-    Purple: 'appearance.accentPurple',
-    Orange: 'appearance.accentOrange',
-    Teal: 'appearance.accentTeal',
-    Magenta: 'appearance.accentMagenta',
-  }
-
-  const rgb = (hex: string): [number, number, number] => {
-    const n = parseInt(hex.slice(1), 16)
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
-  }
-
-  /**
-   * The preset slot a colour belongs to: the nearest by plain squared RGB
-   * distance, which only has to be stable across widely separated hues.
-   */
-  function nearestPreset(hex: string): number {
-    const [r, g, b] = rgb(hex)
-    let best = 0
-    let bestDistance = Infinity
-    ACCENTS.forEach((preset, i) => {
-      const [pr, pg, pb] = rgb(preset.hex)
-      const d = (r - pr) ** 2 + (g - pg) ** 2 + (b - pb) ** 2
-      if (d < bestDistance) {
-        bestDistance = d
-        best = i
-      }
-    })
-    return best
-  }
-
   const rainbow = useRainbow()
-  let system = $state(systemAccent())
-  onMount(() => subscribeSystemAccent(() => (system = systemAccent())))
-
-  // The system mode belongs to no preset, even where the device has no colour
-  // and the default shows.
-  const live = $derived(look.accent && look.accent !== SYSTEM_ACCENT ? look.accent : DEFAULT_ACCENT)
-  const selected = $derived(look.accent === SYSTEM_ACCENT ? -1 : nearestPreset(live))
+  const toneWords = $derived(words().tone)
 
   function setAccent(accent: string): void {
     look.accent = accent
@@ -71,18 +17,11 @@
     persist()
   }
 
-  // A click selects, and a click on the one already selected edits it. The
-  // selected slot wears the live colour, which the picker may have moved off
-  // the preset; then the hex is its name.
-  function pickPreset(index: number, swatch: HTMLElement): void {
-    const preset = ACCENTS[index]
-    if (!preset) return
-    if (index !== selected) return setAccent(preset.hex)
-    openColorPickerPopover(swatch, live, setAccent, () => {})
+  function setTone(tone: string | undefined): void {
+    look.tone = tone ?? ''
+    applyTone(tone)
+    persist()
   }
-
-  const swatchName = (index: number, hex: string, name: string) =>
-    index === selected && live.toLowerCase() !== hex.toLowerCase() ? live.toUpperCase() : tr(ACCENT_KEYS[name] ?? 'appearance.accent')
 
   function setRainbow(on: boolean): void {
     // Counted before the rows change, so the disco row comes with them.
@@ -162,35 +101,15 @@
       <span class:is-dimmed={rainbow.current.on}>{tr('appearance.accent')}</span>
       {#if rainbow.current.on}<InfoBubble tip={tr('appearance.accentRainbowHint')} />{/if}
     {/snippet}
-    <div class="accent-row" class:is-dimmed={rainbow.current.on}>
-      {#if system}
-        <button
-          type="button"
-          class="accent-swatch accent-swatch--system"
-          class:accent-swatch--active={look.accent === SYSTEM_ACCENT}
-          style:background-color={system}
-          style:color={contrastOn(system)}
-          data-tip={tr('appearance.accentSystem')}
-          aria-label={tr('appearance.accentSystem')}
-          aria-pressed={look.accent === SYSTEM_ACCENT}
-          onclick={() => setAccent(SYSTEM_ACCENT)}
-        >
-          {@html iconAccentSystem()}
-        </button>
-      {/if}
-      {#each ACCENTS as preset, i (preset.name)}
-        <button
-          type="button"
-          class="accent-swatch"
-          class:accent-swatch--active={i === selected}
-          style:background-color={i === selected ? live : preset.hex}
-          data-tip={swatchName(i, preset.hex, preset.name)}
-          aria-label={swatchName(i, preset.hex, preset.name)}
-          aria-pressed={i === selected}
-          onclick={(event) => pickPreset(i, event.currentTarget)}
-        ></button>
-      {/each}
-      {@render reset(() => setAccent(''))}
+    <div class="swatch-row" class:is-dimmed={rainbow.current.on}>
+      <AccentChoice label={tr('appearance.accent')} value={look.accent} text={words().accentChoice} onChange={setAccent} />
+    </div>
+  </FieldRow>
+
+  <!-- The stone keeps its tone under the rainbow too, so this row stays live. -->
+  <FieldRow label={toneWords.label}>
+    <div class="swatch-row">
+      <ToneChoice label={toneWords.label} value={look.tone} text={words().toneChoice} onChange={setTone} />
     </div>
   </FieldRow>
 

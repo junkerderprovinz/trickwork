@@ -10,11 +10,6 @@ export interface Glyph {
   body: string
 }
 
-export const IconAccentSystem: Glyph = {
-  viewBox: '0 0 24 24',
-  body: '<g class="glim-glyph-filled" transform="matrix(1.8462 0 0 1.8462 -0.9231 -0.9231)"><path fill="currentColor" d="M0.793 11.793L6.893 5.693A1 1 0 0 1 8.307 7.107L2.207 13.207A1 1 0 0 1 0.793 11.793ZM10.5 0.5Q11 3 13.5 3.5Q11 4 10.5 6.5Q10 4 7.5 3.5Q10 3 10.5 0.5ZM3.75 2.25Q4.1 3.65 5.5 4Q4.1 4.35 3.75 5.75Q3.4 4.35 2 4Q3.4 3.65 3.75 2.25ZM11 9Q11.35 10.4 12.75 10.75Q11.35 11.1 11 12.5Q10.65 11.1 9.25 10.75Q10.65 10.4 11 9Z"></path></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></g>',
-}
-
 export const IconBack: Glyph = {
   viewBox: '0 0 24 24',
   body: '<g class="glim-glyph-filled" transform="matrix(1.875 0 0 1.875 -7.9688 -6.75)"><path d="M6.6 10 13 3.6l1.7 1.7L10 10l4.7 4.7-1.7 1.7L6.6 10Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></g>',
@@ -37,7 +32,7 @@ export const IconCopy: Glyph = {
 
 export const IconCornerLeaf: Glyph = {
   viewBox: '0 0 24 24',
-  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 0H14V8A6 6 0 0 1 8 14H0V6A6 6 0 0 1 6 0ZM6 2H12V8A4 4 0 0 1 8 12H2V6A4 4 0 0 1 6 2Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></g>',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 0H14V8A6 6 0 0 1 8 14H0V6A6 6 0 0 1 6 0ZM6 2H12V8A4 4 0 0 1 8 12H2V6A4 4 0 0 1 6 2Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></g>',
 }
 
 export const IconCornerRound: Glyph = {
@@ -62,7 +57,7 @@ export const IconDiagnostics: Glyph = {
 
 export const IconExport: Glyph = {
   viewBox: '0 0 24 24',
-  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><g><path fill="currentColor" fill-rule="evenodd" d="M1.44 0.44A1.5 1.5 0 0 1 2.5 0h6a0.5 0.5 0 0 1 0.354 0.146l4 4A0.5 0.5 0 0 1 13 4.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9A1.5 1.5 0 0 1 1 12.5v-11c0 -0.398 0.158 -0.78 0.44 -1.06Zm5.747 10.502 0.104 -0.104c0.116 -0.076 0.216 -0.176 0.292 -0.292l1.854 -1.854a0.625 0.625 0 0 0 -0.442 -1.067h-1.25V4a1 1 0 0 0 -2 0v3.625h-1.25a0.625 0.625 0 0 0 -0.442 1.067l1.854 1.854c0.076 0.116 0.176 0.216 0.292 0.292l0.104 0.104a0.625 0.625 0 0 0 0.884 0Z" clip-rule="evenodd" stroke-width="1"></path></g></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v5a1 1 0 001 1h5" /><path d="M4 9.344V4a2 2 0 012-2h8a2.4 2.4 0 011.706.706l3.588 3.588A2.4 2.4 0 0120 8v12a2 2 0 01-2 2H6a2 2 0 01-1.821-1.172" /><path d="m7 12-3 3" /><path d="m7 18-3-3h8" /></g>',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><g><path fill="currentColor" fill-rule="evenodd" d="M1.44 0.44A1.5 1.5 0 0 1 2.5 0h6a0.5 0.5 0 0 1 0.354 0.146l4 4A0.5 0.5 0 0 1 13 4.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9A1.5 1.5 0 0 1 1 12.5v-11c0 -0.398 0.158 -0.78 0.44 -1.06Zm5.747 10.502 0.104 -0.104c0.116 -0.076 0.216 -0.176 0.292 -0.292l1.854 -1.854a0.625 0.625 0 0 0 -0.442 -1.067h-1.25V4a1 1 0 0 0 -2 0v3.625h-1.25a0.625 0.625 0 0 0 -0.442 1.067l1.854 1.854c0.076 0.116 0.176 0.216 0.292 0.292l0.104 0.104a0.625 0.625 0 0 0 0.884 0Z" clip-rule="evenodd" stroke-width="1"></path></g></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172" /><path d="m7 12-3 3" /><path d="m7 18-3-3h8" /></g>',
 }
 
 export const IconExternalLink: Glyph = {
@@ -82,7 +77,7 @@ export const IconGlyphsFilled: Glyph = {
 
 export const IconGlyphsLine: Glyph = {
   viewBox: '0 0 24 24',
-  body: '<g class="glim-glyph-filled" transform="matrix(1.791 0 0 1.791 -0.5373 -0.5373)"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 0.3L10.948 4.371A5.5 5.5 0 1 1 3.052 4.371ZM7 2.455L9.871 5.415A4 4 0 1 1 4.129 5.415Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></g>',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.791 0 0 1.791 -0.5373 -0.5373)"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 0.3L10.948 4.371A5.5 5.5 0 1 1 3.052 4.371ZM7 2.455L9.871 5.415A4 4 0 1 1 4.129 5.415Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></g>',
 }
 
 export const IconGrip: Glyph = {
@@ -210,9 +205,24 @@ export const IconThemeSystem: Glyph = {
   body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 0a7 7 0 1 0 0 14A7 7 0 1 0 7 0ZM7 2A5 5 0 0 0 7 12Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2" /><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /><path d="M16 12a4 4 0 0 0-4-4" /><path d="m19 5-1.256 1.256" /><path d="M20 12h2" /></g>',
 }
 
+export const IconToneNeutral: Glyph = {
+  viewBox: '0 0 24 24',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></g>',
+}
+
+export const IconToneSoft: Glyph = {
+  viewBox: '0 0 24 24',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6ZM5.4 7A1.6 1.6 0 1 0 8.6 7A1.6 1.6 0 1 0 5.4 7Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="12" cy="12" r="1" /></g>',
+}
+
+export const IconToneStrong: Glyph = {
+  viewBox: '0 0 24 24',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7143 0 0 1.7143 0 0)"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6ZM4.9 4H9.1A0.9 0.9 0 0 1 10 4.9V9.1A0.9 0.9 0 0 1 9.1 10H4.9A0.9 0.9 0 0 1 4 9.1V4.9A0.9 0.9 0 0 1 4.9 4Z" /></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></g>',
+}
+
 export const IconUndo: Glyph = {
   viewBox: '0 0 24 24',
-  body: '<g class="glim-glyph-filled" transform="matrix(1.7279 0 0 1.7279 -0.1538 -0.095)"><g><path fill="currentColor" fill-rule="evenodd" d="M6.545 0.998a1 1 0 0 0 0 2h2.728a2.638 2.638 0 0 1 0 5.275H4.817V6.545a1 1 0 0 0 -1.707 -0.707L0.384 8.564a1.004 1.004 0 0 0 -0.22 1.09c0.049 0.119 0.121 0.23 0.218 0.327l2.728 2.728a1 1 0 0 0 1.707 -0.707v-1.729h4.456a4.638 4.638 0 1 0 0 -9.275H6.545Z" clip-rule="evenodd" stroke-width="1"></path></g></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></g>',
+  body: '<g class="glim-glyph-filled" transform="matrix(1.7279 0 0 1.7279 -0.1538 -0.095)"><g><path fill="currentColor" fill-rule="evenodd" d="M6.545 0.998a1 1 0 0 0 0 2h2.728a2.638 2.638 0 0 1 0 5.275H4.817V6.545a1 1 0 0 0 -1.707 -0.707L0.384 8.564a1.004 1.004 0 0 0 -0.22 1.09c0.049 0.119 0.121 0.23 0.218 0.327l2.728 2.728a1 1 0 0 0 1.707 -0.707v-1.729h4.456a4.638 4.638 0 1 0 0 -9.275H6.545Z" clip-rule="evenodd" stroke-width="1"></path></g></g><g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></g>',
 }
 
 export const IconUpToDate: Glyph = {

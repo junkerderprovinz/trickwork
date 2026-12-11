@@ -1,5 +1,6 @@
 import { createRawSnippet, type Snippet } from 'svelte'
-import { subscribeLocale, t, type TranslationKey } from './i18n'
+import { componentText, type ComponentText } from '@glimstone/core'
+import { currentLocale, subscribeLocale, t, type TranslationKey } from './i18n'
 import type { AppState, Store } from './state'
 
 let localeVersion = $state(0)
@@ -11,6 +12,17 @@ subscribeLocale(() => {
 export function tr(key: TranslationKey, params?: Record<string, string | number>): string {
   void localeVersion
   return t(key, params)
+}
+
+/** The language in force, which a component re-reads when it changes. */
+export function locale(): string {
+  void localeVersion
+  return currentLocale()
+}
+
+/** GlimStone's own words for its components, in the language in force. */
+export function words(): ComponentText {
+  return componentText(locale())
 }
 
 /** The store's state as a value components can read reactively. */

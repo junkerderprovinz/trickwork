@@ -4,7 +4,6 @@
 // the name.
 
 import {
-  IconAccentSystem,
   IconBack,
   IconClearSelection,
   IconClose,
@@ -46,6 +45,9 @@ import {
   IconUpdateAvailable,
   IconTabLook,
   IconThemeSystem,
+  IconToneNeutral,
+  IconToneSoft,
+  IconToneStrong,
   IconUndo,
   type Glyph,
 } from './glyphs'
@@ -230,16 +232,12 @@ export const MOTION_GLYPHS = { off: IconMotionOff, subtle: IconMotionSubtle, wil
 export const LIGHT_GLYPHS = { off: IconLightOff, edge: IconLightEdge, glow: IconLightGlow, stone: IconLightStone }
 export const GLYPH_STYLE_GLYPHS = { filled: IconGlyphsFilled, line: IconGlyphsLine }
 export const LAYOUT_GLYPHS = { cards: IconLayoutCards, flat: IconLayoutFlat }
+export const TONE_GLYPHS = { neutral: IconToneNeutral, soft: IconToneSoft, strong: IconToneStrong }
 export const LABEL_GLYPHS = {
   text: IconLabelText,
   textGlyph: IconLabelTextGlyph,
   glyph: IconLabelGlyph,
   reactive: IconLabelReactive,
-}
-
-/** The wand on the system colour's swatch. */
-export function iconAccentSystem(): string {
-  return glyphSvg(IconAccentSystem, 16)
 }
 
 export function segmentGlyph(glyph: Glyph): string {

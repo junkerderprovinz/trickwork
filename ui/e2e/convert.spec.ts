@@ -287,7 +287,7 @@ test('Settings sorts its cards into four tabs under the brand bar, which keeps B
 
   // The language is a look of the app, like theme and shape.
   await settingsTab(page, 'Look').click()
-  await expect(page.getByRole('button', { name: 'Language', exact: true })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Language', exact: true })).toBeVisible()
   await expect(page.getByText('Shape', { exact: true })).toBeVisible()
   await expect(page.getByText('Presets', { exact: true })).toBeHidden()
 
@@ -324,8 +324,8 @@ test('switching language updates the badge label and every card, including ones 
   const badge = settingsButton(page)
   await badge.click()
   await settingsTab(page, 'Look').click()
-  // The language picker is a custom dropdown: open it, then pick the option.
-  await page.getByRole('button', { name: 'Language', exact: true }).click()
+  // The language picker is a select: open it, then pick the option.
+  await page.getByRole('combobox', { name: 'Language', exact: true }).click()
   await page.getByRole('option', { name: 'Deutsch' }).click()
 
   await expect(badge).toHaveAccessibleName('Zurück')
@@ -519,13 +519,11 @@ test('crop: an existing selection can be moved and resized, not just redrawn fro
 test('rainbow mode gives each queue row its own hue, and the language picker shows flags', async ({ page }) => {
   await page.goto('/')
 
-  // The language options carry a flag emoji.
+  // The flags are drawings, since Windows has no emoji for them.
   await settingsButton(page).click()
   await settingsTab(page, 'Look').click()
-  await page.getByRole('button', { name: 'Language', exact: true }).click()
-  const firstOptionText = await page.getByRole('option').first().textContent()
-  // A flag emoji is two regional indicator symbols, both above 0xFFFF.
-  expect(Array.from(firstOptionText ?? '').some((ch) => (ch.codePointAt(0) ?? 0) > 0xffff)).toBe(true)
+  await page.getByRole('combobox', { name: 'Language', exact: true }).click()
+  await expect(page.getByRole('option').first().locator('.glim-flag')).toHaveCSS('background-image', /url\(/)
   await page.keyboard.press('Escape')
 
   await page.getByRole('switch', { name: 'Rainbow' }).click()
@@ -858,7 +856,7 @@ test('a browser without a system colour shows no system swatch', async ({ page }
   await page.goto('/')
   await settingsButton(page).click()
   await settingsTab(page, 'Look').click()
-  await expect(page.locator('.accent-row > button').first()).toHaveAccessibleName('Sunflower')
+  await expect(page.getByRole('radiogroup', { name: 'Accent' }).getByRole('radio').first()).toHaveAccessibleName('Sunflower')
 })
 
 test('the browser draws no window bar, since the browser has its own frame', async ({ page }) => {
@@ -991,10 +989,10 @@ test('the desktop offers its system colour first among the accents and keeps it 
   await page.goto(DESKTOP)
   await settingsButton(page).click()
   await settingsTab(page, 'Look').click()
-  const system = page.locator('.accent-row > button').first()
+  const system = page.getByRole('radiogroup', { name: 'Accent' }).getByRole('radio').first()
   await expect(system).toHaveAccessibleName('System colour')
   await system.click()
-  await expect(system).toHaveAttribute('aria-pressed', 'true')
+  await expect(system).toHaveAttribute('aria-checked', 'true')
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--accent').toLowerCase())).toBe('#3366cc')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('glim-appearance') ?? '{}').accent)).toBe('system')
 })
@@ -1108,27 +1106,30 @@ test('a neutral button lights to the raised hover colour, a subtle and a zoom bu
   }
 })
 
-test('the accent and palette swatches sit at the end of their named row, the reset right after them', async ({ page }) => {
+test('the colour swatches sit at the end of their named row, the palette reset right after its swatches', async ({ page }) => {
   await page.goto('/')
   await settingsButton(page).click()
   await settingsTab(page, 'Look').click()
   await page.getByRole('switch', { name: 'Rainbow' }).click()
 
+  const colours = page.locator('.settings-card:visible').nth(1)
+  const palette = page.getByRole('group', { name: 'Rainbow palette' }).locator('.palette-swatch')
   for (const [name, swatches] of [
-    ['Accent', page.locator('.accent-row > .accent-swatch')],
-    ['Rainbow palette', page.getByRole('group', { name: 'Rainbow palette' }).locator('.palette-swatch')],
+    ['Accent', page.getByRole('radiogroup', { name: 'Accent' }).getByRole('radio')],
+    ['Ground tone', page.getByRole('radiogroup', { name: 'Ground tone' }).getByRole('radio')],
+    ['Rainbow palette', palette],
   ] as const) {
-    const label = page.locator('.glim-field-row > .glim-field-row-name', { hasText: name })
+    const label = colours.locator('.glim-field-row > .glim-field-row-name', { hasText: name })
     await expect(label).toBeVisible()
     const labelBox = (await label.boundingBox())!
     const first = (await swatches.first().boundingBox())!
-    const last = (await swatches.last().boundingBox())!
-    const reset = (await swatches.last().locator('xpath=following-sibling::button[1]').boundingBox())!
     // One line: the swatches share the label's row and stand at its far end.
     expect(first.y).toBeLessThan(labelBox.y + labelBox.height)
     expect(first.x).toBeGreaterThan(labelBox.x + labelBox.width)
-    expect(reset.x - (last.x + last.width)).toBeLessThan(12)
   }
+  const last = (await palette.last().boundingBox())!
+  const reset = (await palette.last().locator('xpath=following-sibling::button[1]').boundingBox())!
+  expect(reset.x - (last.x + last.width)).toBeLessThan(12)
 })
 
 test('the Look tab holds a Look card and a Colours card, every setting in a field row', async ({ page }) => {
@@ -1142,8 +1143,8 @@ test('the Look tab holds a Look card and a Colours card, every setting in a fiel
   await expect(cards.nth(1).locator('.glim-eyebrow')).toHaveText('Colours')
 
   const names = (card: number) => cards.nth(card).locator('.glim-field-row > .glim-field-row-name')
-  await expect(names(0)).toHaveText(['Language', 'Theme', 'OLED', 'Shape', 'Lighting', 'Icons', 'Animations', 'Labels', 'Layout'])
-  await expect(names(1)).toHaveText(['Accent', 'Rainbow mode'])
+  await expect(names(0)).toHaveText(['Language', 'Theme', 'OLED', 'Ground tone', 'Shape', 'Lighting', 'Icons', 'Animations', 'Labels', 'Layout'])
+  await expect(names(1)).toHaveText(['Accent', 'Ground tone', 'Rainbow mode'])
   await expect(page.locator('.settings-view .setting-row, .switch-row')).toHaveCount(0)
 })
 
@@ -1184,6 +1185,28 @@ test('Lighting, Icons and Layout set the page and come back after a reload', asy
   await expect(lookRow(page, 'Lighting').getByRole('tab', { name: 'Glow' })).toHaveAttribute('aria-selected', 'true')
   await expect(lookRow(page, 'Icons').getByRole('tab', { name: 'Line' })).toHaveAttribute('aria-selected', 'true')
   await expect(lookRow(page, 'Layout').getByRole('tab', { name: 'Without cards' })).toHaveAttribute('aria-selected', 'true')
+})
+
+test('the ground tone and its strength set the stone and come back after a reload', async ({ page }) => {
+  await page.goto('/')
+  await settingsButton(page).click()
+  await settingsTab(page, 'Look').click()
+  const root = page.locator('html')
+  const tone = page.getByRole('radiogroup', { name: 'Ground tone' })
+  await expect(tone.getByRole('radio', { name: 'Like the accent' })).toHaveAttribute('aria-checked', 'true')
+
+  await lookRow(page, 'Ground tone').getByRole('tab', { name: 'Strong' }).click()
+  await tone.getByRole('radio', { name: 'Teal' }).click()
+  await expect(root).toHaveAttribute('data-tone', 'strong')
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--tone').toLowerCase())).toBe('#3ddbd9')
+
+  await page.reload()
+  await expect(root).toHaveAttribute('data-tone', 'strong')
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--tone').toLowerCase())).toBe('#3ddbd9')
+  await settingsButton(page).click()
+  await settingsTab(page, 'Look').click()
+  await expect(lookRow(page, 'Ground tone').getByRole('tab', { name: 'Strong' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('radiogroup', { name: 'Ground tone' }).getByRole('radio', { name: 'Teal' })).toHaveAttribute('aria-checked', 'true')
 })
 
 for (const egg of [
