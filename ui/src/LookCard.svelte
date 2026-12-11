@@ -1,14 +1,16 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { FieldRow, Selector, Toggle } from '@glimstone/svelte'
+  import { FieldRow, LanguagePicker, Selector, Toggle } from '@glimstone/svelte'
   import {
     LAYOUTS,
     LIGHT_LEVELS,
     MOTION_LEVELS,
     SHAPES,
+    TONE_STRENGTHS,
     applyLayout,
     applyLight,
     applyShape,
+    applyToneStrength,
     leafTap,
     stoneTap,
     stormTap,
@@ -16,13 +18,13 @@
     type Light,
     type Motion,
     type Shape,
+    type ToneStrength,
   } from '@glimstone/core/appearance'
   import { GLYPH_STYLES, applyGlyphs, type GlyphStyle } from '@glimstone/core/glyphStyle'
   import { LABEL_MODES, setLabelMode, type LabelMode } from '@glimstone/core/controls'
   import { applyOled, darkShowing, oledRefusal, storedOled, watchDarkShowing } from '@glimstone/core/theme'
-  import LanguagePicker from './LanguagePicker.svelte'
   import { eggs, leafTaps, look, persist, stoneTaps, stormTaps } from './appearance.svelte'
-  import { svgSnippet, tr } from './live.svelte'
+  import { locale, svgSnippet, tr, words } from './live.svelte'
   import {
     GLYPH_STYLE_GLYPHS,
     LABEL_GLYPHS,
@@ -32,8 +34,9 @@
     segmentGlyph,
     SHAPE_GLYPHS,
     THEME_GLYPHS,
+    TONE_GLYPHS,
   } from './icons'
-  import type { TranslationKey } from './i18n'
+  import { LOCALES, setLocale, type TranslationKey } from './i18n'
   import { setMotion } from './looks'
   import { applyTheme, type ThemePref } from './theme'
 
@@ -98,6 +101,8 @@
   const glyphStyles = $derived(GLYPH_STYLES.map((g) => ({ id: g, label: tr(GLYPH_STYLE_KEYS[g]), glyph: glyph(GLYPH_STYLE_GLYPHS[g]) })))
   const layouts = $derived(LAYOUTS.map((l) => ({ id: l, label: tr(LAYOUT_KEYS[l]), glyph: glyph(LAYOUT_GLYPHS[l]) })))
   const labels = $derived(LABEL_MODES.map((m) => ({ id: m, label: tr(LABEL_KEYS[m]), glyph: glyph(LABEL_GLYPHS[m]) })))
+  const toneWords = $derived(words().tone)
+  const strengths = $derived(TONE_STRENGTHS.map((s) => ({ id: s, label: toneWords[s], glyph: glyph(TONE_GLYPHS[s]) })))
 
   function pickTheme(theme: ThemePref): void {
     look.theme = theme
@@ -109,6 +114,12 @@
   // storm, and on the chosen light the stone. The selector reports a tap on its
   // chosen segment as a change to that segment, so the taps are counted where
   // the change arrives, before it lands.
+  function pickToneStrength(strength: ToneStrength): void {
+    look.toneStrength = strength
+    applyToneStrength(strength)
+    persist()
+  }
+
   function pickShape(tapped: Shape): void {
     const shape = leafTap(leafTaps, tapped, look.shape) ?? tapped
     if (shape === 'leaf') eggs.leaf = true
@@ -168,7 +179,9 @@
 
 <div class="glim-eyebrow">{tr('settings.look')}</div>
 <div class="appearance-settings">
-  <FieldRow label={tr('appearance.language')}><LanguagePicker /></FieldRow>
+  <FieldRow label={tr('appearance.language')}>
+    <LanguagePicker value={locale()} languages={LOCALES} width="hug" onChange={(code) => void setLocale(code)} />
+  </FieldRow>
   <FieldRow label={tr('appearance.theme')}>
     <Selector items={themes} value={look.theme} onChange={pickTheme} inline />
   </FieldRow>
@@ -182,6 +195,9 @@
         applyOled(on)
       }}
     />
+  </FieldRow>
+  <FieldRow label={toneWords.label} hint={toneWords.hint}>
+    <Selector items={strengths} value={look.toneStrength} onChange={pickToneStrength} inline />
   </FieldRow>
   <FieldRow label={tr('appearance.shape')}>
     <Selector items={shapes} value={look.shape} onChange={pickShape} inline />

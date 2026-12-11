@@ -80,17 +80,17 @@ describe('i18n locale parity', () => {
   })
 
   for (const locale of LOCALES) {
-    if (locale.code === 'en' || locale.code === 'de') continue
-    const dict = LAZY_DICTS[locale.code]
+    if (locale.value === 'en' || locale.value === 'de') continue
+    const dict = LAZY_DICTS[locale.value]
 
-    it(`${locale.code} carries every en key and no extra ones`, () => {
+    it(`${locale.value} carries every en key and no extra ones`, () => {
       expect(dict).toBeDefined()
       expect(Object.keys(dict as Translations).sort()).toEqual(enKeys)
     })
 
-    it(`${locale.code} has no empty translated values`, () => {
+    it(`${locale.value} has no empty translated values`, () => {
       for (const [key, value] of Object.entries(dict as Translations)) {
-        expect(value, `${locale.code}["${key}"] must not be empty`).not.toBe('')
+        expect(value, `${locale.value}["${key}"] must not be empty`).not.toBe('')
       }
     })
   }

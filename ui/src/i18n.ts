@@ -1,6 +1,7 @@
 // The locale is a reactive source of its own beside the Store, since the
 // language and the conversion state never need to trigger each other.
 
+import { LANGUAGES, type LanguageOption } from '@glimstone/core'
 import { callApp, isDesktop } from './wails'
 
 // en and de are the source languages and ship in the main bundle; the other
@@ -166,11 +167,6 @@ export const en = {
   'appearance.light': 'Light',
   'appearance.system': 'System',
   'appearance.accent': 'Accent',
-  'appearance.accentSunflower': 'Sunflower',
-  'appearance.accentBlue': 'Blue',
-  'appearance.accentGreen': 'Green',
-  'appearance.accentRed': 'Red',
-  'appearance.accentPurple': 'Purple',
   'appearance.rainbow': 'Rainbow mode',
   'appearance.rainbowReactive': 'Reactive Mode',
   'appearance.rainbowReactiveHint': "When on, a row or item's colour only appears while you're hovering it, or while it's running or selected. Otherwise it stays neutral. When off, every coloured row and item shows its colour all the time.",
@@ -217,10 +213,6 @@ export const en = {
   'appearance.accentRainbowHint': 'Rainbow mode is on. Turn it off to choose an accent colour again.',
   'appearance.disco': 'Disco Mode',
   'appearance.discoHint': 'Every coloured row and item glides slowly to the next colour in the palette for as long as Rainbow Mode is on.',
-  'appearance.accentOrange': 'Orange',
-  'appearance.accentTeal': 'Teal',
-  'appearance.accentMagenta': 'Magenta',
-  'appearance.accentSystem': 'System colour',
   'appearance.oled': 'OLED',
   'appearance.oledHint': 'Makes the dark theme true black, for OLED and AMOLED screens.',
   'appearance.oledLight': 'Only with {dark} or {system}. {light} is chosen above.',
@@ -467,11 +459,6 @@ export const de: Translations = {
   'appearance.light': 'Hell',
   'appearance.system': 'System',
   'appearance.accent': 'Akzent',
-  'appearance.accentSunflower': 'Sonnenblume',
-  'appearance.accentBlue': 'Blau',
-  'appearance.accentGreen': 'Grün',
-  'appearance.accentRed': 'Rot',
-  'appearance.accentPurple': 'Lila',
   'appearance.rainbow': 'Regenbogen-Modus',
   'appearance.rainbowReactive': 'Reaktiver Modus',
   'appearance.rainbowReactiveHint': 'Wenn aktiv, bleiben farbige Zeilen und Elemente neutral, bis du sie mit der Maus berührst oder sie gerade laufen oder ausgewählt sind. Die Farbe erscheint also nur bei Bedarf. Wenn deaktiviert, zeigen alle farbigen Zeilen und Elemente ihre Farbe durchgehend.',
@@ -518,10 +505,6 @@ export const de: Translations = {
   'appearance.accentRainbowHint': 'Der Regenbogenmodus ist an. Schalte ihn aus, um wieder eine Akzentfarbe zu wählen.',
   'appearance.disco': 'Disco-Modus',
   'appearance.discoHint': 'Jede farbige Zeile und jedes farbige Element gleitet langsam zur nächsten Farbe der Palette, solange der Regenbogen-Modus aktiv ist.',
-  'appearance.accentOrange': 'Orange',
-  'appearance.accentTeal': 'Türkis',
-  'appearance.accentMagenta': 'Magenta',
-  'appearance.accentSystem': 'Systemfarbe',
   'appearance.oled': 'OLED',
   'appearance.oledHint': 'Macht das dunkle Thema echt schwarz, für OLED- und AMOLED-Bildschirme.',
   'appearance.oledLight': 'Nur mit „{dark}“ oder „{system}“. Oben ist „{light}“ gewählt.',
@@ -604,41 +587,10 @@ export const de: Translations = {
   'cards.reorderHandle': 'Zum Umsortieren ziehen',
 }
 
-export interface LocaleInfo {
-  code: string
-  label: string
-  flag: string
-}
-
-// The same 26 locales as BombVault.
-export const LOCALES: LocaleInfo[] = [
-  { code: 'en', label: 'English', flag: 'gb' },
-  { code: 'de', label: 'Deutsch', flag: 'de' },
-  { code: 'fr', label: 'Français', flag: 'fr' },
-  { code: 'es', label: 'Español', flag: 'es' },
-  { code: 'it', label: 'Italiano', flag: 'it' },
-  { code: 'pt', label: 'Português', flag: 'pt' },
-  { code: 'nl', label: 'Nederlands', flag: 'nl' },
-  { code: 'pl', label: 'Polski', flag: 'pl' },
-  { code: 'ru', label: 'Русский', flag: 'ru' },
-  { code: 'uk', label: 'Українська', flag: 'ua' },
-  { code: 'cs', label: 'Čeština', flag: 'cz' },
-  { code: 'sv', label: 'Svenska', flag: 'se' },
-  { code: 'da', label: 'Dansk', flag: 'dk' },
-  { code: 'fi', label: 'Suomi', flag: 'fi' },
-  { code: 'no', label: 'Norsk', flag: 'no' },
-  { code: 'tr', label: 'Türkçe', flag: 'tr' },
-  { code: 'el', label: 'Ελληνικά', flag: 'gr' },
-  { code: 'hu', label: 'Magyar', flag: 'hu' },
-  { code: 'ro', label: 'Română', flag: 'ro' },
-  { code: 'ja', label: '日本語', flag: 'jp' },
-  { code: 'ko', label: '한국어', flag: 'kr' },
-  { code: 'zh', label: '中文', flag: 'cn' },
-  { code: 'ar', label: 'العربية', flag: 'sa' },
-  { code: 'he', label: 'עברית', flag: 'il' },
-  { code: 'th', label: 'ไทย', flag: 'th' },
-  { code: 'vi', label: 'Tiếng Việt', flag: 'vn' },
-]
+// The same 26 locales as BombVault, each by its own name and flag as GlimStone
+// shows it.
+const CODES = ['en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'cs', 'sv', 'da', 'fi', 'no', 'tr', 'el', 'hu', 'ro', 'ja', 'ko', 'zh', 'ar', 'he', 'th', 'vi']
+export const LOCALES: readonly LanguageOption[] = LANGUAGES.filter((l) => CODES.includes(l.value))
 
 const LAZY_LOCALES: Record<string, () => Promise<{ default: Translations }>> = {
   fr: () => import('./locales/fr'),
@@ -708,7 +660,7 @@ export function t(key: TranslationKey, params?: Record<string, string | number>)
  * Until the import resolves, t() keeps returning the previous language.
  */
 export async function setLocale(code: string): Promise<void> {
-  if (!LOCALES.some((l) => l.code === code)) return
+  if (!LOCALES.some((l) => l.value === code)) return
 
   const cached = loadedLocales.get(code)
   if (cached) {
@@ -749,7 +701,7 @@ export async function applyCachedLocale(): Promise<void> {
   } catch {
     code = null
   }
-  if (code && LOCALES.some((l) => l.code === code)) {
+  if (code && LOCALES.some((l) => l.value === code)) {
     if (code !== 'en') await setLocale(code)
     return
   }

@@ -1170,13 +1170,6 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/noto-color-emoji-flags/-/noto-color-emoji-flags-1.0.0.tgz",
-        "sha512": "17066aa44df8dccee03d6cde01aa4696807724edb7af5b9e28c5e749c1d8b31d9c0cdc40a504482ee838a16541736e35ec306d00c7695194e651230a2465d446",
-        "dest-filename": "6aa44df8dccee03d6cde01aa4696807724edb7af5b9e28c5e749c1d8b31d9c0cdc40a504482ee838a16541736e35ec306d00c7695194e651230a2465d446",
-        "dest": "flatpak-node/npm-cache/_cacache/content-v2/sha512/17/06"
-    },
-    {
-        "type": "file",
         "url": "https://registry.npmjs.org/obug/-/obug-2.2.1.tgz",
         "sha512": "5ebb2b853e6cc9bb4a23ac1a92bd923ce9466565986d45d9edad234fcfd039e00f6aefb55ff6d27a035ee5847be6826611941b2a78a7822ae618e10908893ad5",
         "dest-filename": "2b853e6cc9bb4a23ac1a92bd923ce9466565986d45d9edad234fcfd039e00f6aefb55ff6d27a035ee5847be6826611941b2a78a7822ae618e10908893ad5",
@@ -2550,12 +2543,6 @@
         "contents": "dca27c5340a32e3277d1c777f6cbf51d7ac08977\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz\", \"integrity\": \"sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==\", \"time\": 0, \"size\": 11276, \"metadata\": {\"url\": \"https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
         "dest-filename": "32065c2970c57f07694e7fc27e00c8f82c7b3d05486c71290414a7050bc1",
         "dest": "flatpak-node/npm-cache/_cacache/index-v5/c9/87"
-    },
-    {
-        "type": "inline",
-        "contents": "ddda81bce15e72fee075022d349125065e577dc5\t{\"key\": \"make-fetch-happen:request-cache:https://registry.npmjs.org/noto-color-emoji-flags/-/noto-color-emoji-flags-1.0.0.tgz\", \"integrity\": \"sha512-FwZqpE343M7gPWzeAapGloB3JO23r1ueKMXnScHYsx2cDNxApQRILug4oWVBc2417DBtAMdpUZTmUSMKJGXURg==\", \"time\": 0, \"size\": 846254, \"metadata\": {\"url\": \"https://registry.npmjs.org/noto-color-emoji-flags/-/noto-color-emoji-flags-1.0.0.tgz\", \"reqHeaders\": {}, \"resHeaders\": {}}}",
-        "dest-filename": "53c60942f24a10a27b54b7a19af6ba7947160839c760cebbff46c5605479",
-        "dest": "flatpak-node/npm-cache/_cacache/index-v5/28/f1"
     },
     {
         "type": "inline",

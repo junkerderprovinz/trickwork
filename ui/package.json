@@ -19,7 +19,6 @@
     "@glimstone/core": "5.1.2",
     "@glimstone/svelte": "5.1.2",
     "@zag-js/svelte": "^1.48.0",
-    "noto-color-emoji-flags": "^1.0.0",
     "trickwork-core": "*"
   },
   "devDependencies": {

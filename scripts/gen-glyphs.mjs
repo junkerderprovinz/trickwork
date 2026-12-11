@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url'
 import { glyphArt } from '@glimstone/core/glyphStyle'
 
 const USED = [
-  'IconAccentSystem',
   'IconBack',
   'IconClearSelection',
   'IconClose',
@@ -49,6 +48,9 @@ const USED = [
   'IconTabGeneral',
   'IconTabLook',
   'IconThemeSystem',
+  'IconToneNeutral',
+  'IconToneSoft',
+  'IconToneStrong',
   'IconUndo',
   'IconUpToDate',
   'IconUpdateAvailable',
