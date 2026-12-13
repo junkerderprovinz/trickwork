@@ -121,16 +121,6 @@ export function iconColor(): string {
   )
 }
 
-// An image placeholder (frame, sun and mountain line) for the dropzone, at
-// 40px since it is the only visual anchor of the drop target.
-export function iconUpload(): string {
-  return `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
-    `<rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2.5" stroke="currentColor" stroke-width="1.3" />` +
-    `<circle cx="8.25" cy="10" r="1.5" stroke="currentColor" stroke-width="1.3" />` +
-    `<path d="M4.25 16.5 9 11.75l3.5 3.5 2.75-2.75L19.75 16.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />` +
-    `</svg>`
-}
-
 // A checkmark for the Copy badge's brief "copied" state. It draws itself;
 // `pathLength` lets the stroke animation ignore the path's real length.
 export function iconCheck(): string {

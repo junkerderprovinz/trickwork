@@ -59,7 +59,8 @@
 
 <script lang="ts">
   import type { CropSpec } from 'trickwork-core'
-  import { Button, InfoBubble } from '@glimstone/svelte'
+  import { Button, EmptyState, InfoBubble } from '@glimstone/svelte'
+  import EmptyArt from './EmptyArt.svelte'
   import { iconClearSelection } from './icons'
   import { liveState, svgSnippet, tr } from './live.svelte'
   import type { Store } from './state'
@@ -226,7 +227,11 @@
   <span class="glim-eyebrow">{tr('crop.eyebrow')}</span>
   <InfoBubble tip={tr('crop.hint')} />
 </div>
-<div class="preview-empty glim-well" style:display={activeItem?.imageData ? 'none' : ''}>{tr('preview.empty')}</div>
+<div class="preview-empty glim-well" style:display={activeItem?.imageData ? 'none' : ''}>
+  <EmptyState nested title={tr('preview.empty')}>
+    {#snippet glyph()}<EmptyArt kind="crop" />{/snippet}
+  </EmptyState>
+</div>
 <div class="crop-canvas-wrap" style:display={activeItem?.imageData ? '' : 'none'}>
   <canvas
     bind:this={canvas}

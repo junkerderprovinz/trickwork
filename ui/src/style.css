@@ -147,10 +147,9 @@ body {
   color: var(--stone-text);
 }
 
+/* The empty state stands in the middle of the log's fixed height. */
 .history-log-empty {
-  padding: 0.3rem 0.5rem;
-  color: var(--stone-text-muted);
-  font-size: var(--text-subline);
+  margin: auto 0;
 }
 
 /* The brand bar over the main area on the left, the sidecards on the right.
@@ -379,7 +378,7 @@ body {
   gap: 0.5rem;
 }
 
-/* The drop zone: a centred icon over the label, filling the height of its
+/* The drop zone: a centred picture over the label, filling the height of its
    half of the Import and Crop row so both cards read as a pair. */
 .dropzone {
   cursor: pointer;
@@ -399,33 +398,13 @@ body {
   transition: background-color var(--motion-control-dur) var(--motion-ease), color var(--motion-control-dur) var(--motion-ease);
 }
 
-/* A bare glyph without a badge, so it does not read as a separate action. */
-.dropzone-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--stone-text-sub);
-  transition: color var(--motion-control-dur) var(--motion-ease);
-}
-
 .dropzone:hover {
   color: var(--stone-text);
-}
-
-/* Only the glyph takes the accent, as on a GlimStone button, and the words keep
-   the text colour. */
-.dropzone:hover .dropzone-icon {
-  color: var(--accent-glyph);
 }
 
 .dropzone--active {
   background-color: var(--accent-soft);
   color: var(--stone-text);
-}
-
-.dropzone--active .dropzone-icon {
-  color: var(--accent);
 }
 
 .preview-empty {
@@ -840,8 +819,6 @@ input.levels-handle-input::-moz-range-thumb {
 }
 
 .queue-empty {
-  font-size: var(--text-meta);
-  color: var(--stone-text-muted);
   padding: 0.4rem 0;
 }
 

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { useRainbow } from '@glimstone/svelte'
+  import { EmptyState, useRainbow } from '@glimstone/svelte'
+  import EmptyArt from './EmptyArt.svelte'
   import { hueVars } from '@glimstone/core/appearance'
   import { liveState, tr } from './live.svelte'
   import type { TranslationKey } from './i18n'
@@ -61,7 +62,11 @@
 </script>
 
 <div class="glim-eyebrow">{tr('queue.eyebrow')}</div>
-<p class="queue-empty" style:display={live.current.items.length === 0 ? '' : 'none'}>{tr('queue.empty')}</p>
+<div class="queue-empty" style:display={live.current.items.length === 0 ? '' : 'none'}>
+  <EmptyState nested title={tr('queue.empty')}>
+    {#snippet glyph()}<EmptyArt kind="queue" />{/snippet}
+  </EmptyState>
+</div>
 <ul class="queue-list">
   {#each live.current.items as item, index (item.id)}
     {@const active = item.id === live.current.activeItemId}

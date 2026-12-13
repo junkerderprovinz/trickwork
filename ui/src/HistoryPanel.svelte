@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { Button } from '@glimstone/svelte'
+  import { Button, EmptyState } from '@glimstone/svelte'
+  import EmptyArt from './EmptyArt.svelte'
   import { svgSnippet, tr, liveState } from './live.svelte'
   import { iconRedo, iconUndo } from './icons'
   import type { Store } from './state'
@@ -31,6 +32,10 @@
   {#each entries as entry, i (i)}
     <li class="history-log-entry">{entry}</li>
   {:else}
-    <li class="history-log-empty">{tr('history.logEmpty')}</li>
+    <li class="history-log-empty">
+      <EmptyState nested title={tr('history.logEmpty')}>
+        {#snippet glyph()}<EmptyArt kind="history" />{/snippet}
+      </EmptyState>
+    </li>
   {/each}
 </ul>

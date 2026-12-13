@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { iconUpload } from './icons'
+  import EmptyArt from './EmptyArt.svelte'
   import { tr } from './live.svelte'
   import type { Store } from './state'
 
@@ -43,7 +43,7 @@
   ondragleave={() => (active = false)}
   ondrop={onDrop}
 >
-  <div class="dropzone-icon">{@html iconUpload()}</div>
+  <EmptyArt kind="import" />
   <span class="dropzone-text">{tr('import.dropzoneText')}</span>
 </div>
 <input

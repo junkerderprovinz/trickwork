@@ -10,6 +10,8 @@
     type CellSize,
     type FontWidthTable,
   } from 'trickwork-core'
+  import { EmptyState } from '@glimstone/svelte'
+  import EmptyArt from './EmptyArt.svelte'
   import { liveState, tr } from './live.svelte'
   import { replay } from './motion'
   import type { Store } from './state'
@@ -130,7 +132,11 @@
 </script>
 
 <div class="glim-eyebrow glim-hue glim-notch-hue">{tr('preview.eyebrow')}</div>
-<div class="preview-empty glim-well" style:display={hasImage ? 'none' : ''}>{tr('preview.empty')}</div>
+<div class="preview-empty glim-well" style:display={hasImage ? 'none' : ''}>
+  <EmptyState nested title={tr('preview.empty')}>
+    {#snippet glyph()}<EmptyArt kind="preview" />{/snippet}
+  </EmptyState>
+</div>
 <div class="preview-zoom-row" style:display={hasImage ? '' : 'none'}>
   <div class="preview-zoom-cluster">
     <button type="button" class="preview-zoom-button" aria-label={tr('preview.zoomOut')} onclick={() => setZoom(zoomPct - ZOOM_STEP)}>−</button>
