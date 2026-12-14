@@ -95,4 +95,30 @@ describe('house pictures', () => {
       }
     }
   })
+
+  it('draws no outline round a body', () => {
+    for (const f of files) {
+      for (const t of tags(source(f))) {
+        const closed = /\sd="[^"]*Z"/.test(t.attrs) || ['rect', 'circle'].includes(t.name)
+        expect(closed && /\sfill="none"/.test(t.attrs), `${f}: ${t.attrs.trim().slice(0, 60)}`).toBe(false)
+      }
+    }
+  })
+
+  it('lays no ring of the ground round a body', () => {
+    const num = (t: Tag, a: string) => Number(t.attrs.match(new RegExp(`\\s${a}="([^"]+)"`))?.[1])
+    for (const f of files) {
+      const all = tags(source(f))
+      all.forEach((t, k) => {
+        const next = all[k + 1]
+        if (!next || !classes(t).includes('glim-art-fill-deep') || next.name !== t.name) return
+        const ring =
+          t.name === 'circle'
+            ? num(t, 'cx') === num(next, 'cx') && num(t, 'cy') === num(next, 'cy') && num(t, 'r') > num(next, 'r')
+            : t.name === 'rect' && num(t, 'x') < num(next, 'x') && num(t, 'y') < num(next, 'y') &&
+              num(t, 'x') + num(t, 'width') > num(next, 'x') + num(next, 'width')
+        expect(ring, `${f}: a ${t.name} of the ground behind a body`).toBe(false)
+      })
+    }
+  })
 })
