@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': '選択を解除',
 
   'preview.eyebrow': 'プレビュー',
-  'preview.empty': '上に画像をドロップすると、ここにASCIIアートとして表示されます。',
+  'preview.empty': 'まだ画像がありません。',
   'preview.zoomOut': 'ズームアウト',
   'preview.zoomIn': 'ズームイン',
   'preview.zoomReset': 'ズームを100%にリセット',

@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Zrušit výběr',
 
   'preview.eyebrow': 'Náhled',
-  'preview.empty': 'Přetáhněte sem nahoru obrázek, abyste ho zde viděli jako ASCII art.',
+  'preview.empty': 'Zatím žádný obrázek.',
   'preview.zoomOut': 'Oddálit',
   'preview.zoomIn': 'Přiblížit',
   'preview.zoomReset': 'Obnovit přiblížení na 100 %',

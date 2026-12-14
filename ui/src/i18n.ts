@@ -76,7 +76,7 @@ export const en = {
   'crop.clearButton': 'Clear selection',
 
   'preview.eyebrow': 'Preview',
-  'preview.empty': 'Drop an image above to see it here as ASCII art.',
+  'preview.empty': 'No image yet.',
   'preview.zoomOut': 'Zoom out',
   'preview.zoomIn': 'Zoom in',
   'preview.zoomReset': 'Reset zoom to 100%',
@@ -368,7 +368,7 @@ export const de: Translations = {
   'crop.clearButton': 'Auswahl entfernen',
 
   'preview.eyebrow': 'Vorschau',
-  'preview.empty': 'Ziehe oben ein Bild hinein, um es hier als ASCII-Kunst zu sehen.',
+  'preview.empty': 'Noch kein Bild.',
   'preview.zoomOut': 'Verkleinern',
   'preview.zoomIn': 'Vergrößern',
   'preview.zoomReset': 'Zoom auf 100 % zurücksetzen',

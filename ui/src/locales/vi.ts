@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Xóa lựa chọn',
 
   'preview.eyebrow': 'Xem trước',
-  'preview.empty': 'Thả một ảnh ở trên để xem dưới dạng nghệ thuật ASCII tại đây.',
+  'preview.empty': 'Chưa có ảnh.',
   'preview.zoomOut': 'Thu nhỏ',
   'preview.zoomIn': 'Phóng to',
   'preview.zoomReset': 'Đặt lại thu phóng về 100%',

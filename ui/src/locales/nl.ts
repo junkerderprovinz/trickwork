@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Selectie wissen',
 
   'preview.eyebrow': 'Voorbeeld',
-  'preview.empty': 'Sleep hierboven een afbeelding om deze hier als ASCII-kunst te zien.',
+  'preview.empty': 'Nog geen afbeelding.',
   'preview.zoomOut': 'Uitzoomen',
   'preview.zoomIn': 'Inzoomen',
   'preview.zoomReset': 'Zoom resetten naar 100%',

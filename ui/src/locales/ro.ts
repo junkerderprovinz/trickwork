@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Șterge selecția',
 
   'preview.eyebrow': 'Previzualizare',
-  'preview.empty': 'Trage o imagine mai sus pentru a o vedea aici ca artă ASCII.',
+  'preview.empty': 'Încă nu există nicio imagine.',
   'preview.zoomOut': 'Micșorează',
   'preview.zoomIn': 'Mărește',
   'preview.zoomReset': 'Resetează zoomul la 100%',

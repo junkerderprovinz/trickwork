@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Очистить выделение',
 
   'preview.eyebrow': 'Просмотр',
-  'preview.empty': 'Перетащите изображение выше, чтобы увидеть его здесь в виде ASCII-арта.',
+  'preview.empty': 'Пока нет изображения.',
   'preview.zoomOut': 'Уменьшить',
   'preview.zoomIn': 'Увеличить',
   'preview.zoomReset': 'Сбросить масштаб до 100%',

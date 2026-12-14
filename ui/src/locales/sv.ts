@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Rensa markering',
 
   'preview.eyebrow': 'Förhandsvisning',
-  'preview.empty': 'Släpp en bild ovan för att se den här som ASCII-konst.',
+  'preview.empty': 'Ingen bild ännu.',
   'preview.zoomOut': 'Zooma ut',
   'preview.zoomIn': 'Zooma in',
   'preview.zoomReset': 'Återställ zoom till 100 %',

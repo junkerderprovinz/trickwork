@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Fjern merking',
 
   'preview.eyebrow': 'Forhåndsvisning',
-  'preview.empty': 'Slipp et bilde ovenfor for å se det her som ASCII-kunst.',
+  'preview.empty': 'Ikke noe bilde ennå.',
   'preview.zoomOut': 'Zoom ut',
   'preview.zoomIn': 'Zoom inn',
   'preview.zoomReset': 'Tilbakestill zoom til 100 %',

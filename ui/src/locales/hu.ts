@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Kijelölés törlése',
 
   'preview.eyebrow': 'Előnézet',
-  'preview.empty': 'Húzzon ide egy képet fentről, hogy itt ASCII-művészetként lássa.',
+  'preview.empty': 'Még nincs kép.',
   'preview.zoomOut': 'Kicsinyítés',
   'preview.zoomIn': 'Nagyítás',
   'preview.zoomReset': 'Nagyítás visszaállítása 100%-ra',

@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'ล้างการเลือก',
 
   'preview.eyebrow': 'ตัวอย่าง',
-  'preview.empty': 'ลากภาพมาวางด้านบนเพื่อดูเป็นภาพศิลป์ ASCII ที่นี่',
+  'preview.empty': 'ยังไม่มีภาพ',
   'preview.zoomOut': 'ซูมออก',
   'preview.zoomIn': 'ซูมเข้า',
   'preview.zoomReset': 'รีเซ็ตการซูมเป็น 100%',

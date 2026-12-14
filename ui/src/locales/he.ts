@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'נקה בחירה',
 
   'preview.eyebrow': 'תצוגה מקדימה',
-  'preview.empty': 'גררו תמונה למעלה כדי לראות אותה כאן כאמנות ASCII.',
+  'preview.empty': 'אין עדיין תמונה.',
   'preview.zoomOut': 'התרחקות',
   'preview.zoomIn': 'התקרבות',
   'preview.zoomReset': 'איפוס התקריב ל-100%',

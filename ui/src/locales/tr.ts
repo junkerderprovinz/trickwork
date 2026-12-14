@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Seçimi temizle',
 
   'preview.eyebrow': 'Önizleme',
-  'preview.empty': "ASCII sanatı olarak burada görmek için yukarıya bir resim bırakın.",
+  'preview.empty': 'Henüz resim yok.',
   'preview.zoomOut': 'Uzaklaştır',
   'preview.zoomIn': 'Yakınlaştır',
   'preview.zoomReset': "Yakınlaştırmayı %100'e sıfırla",

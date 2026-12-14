@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'Tyhjennä valinta',
 
   'preview.eyebrow': 'Esikatselu',
-  'preview.empty': 'Pudota kuva yllä nähdäksesi sen tässä ASCII-taiteena.',
+  'preview.empty': 'Ei vielä kuvaa.',
   'preview.zoomOut': 'Loitonna',
   'preview.zoomIn': 'Lähennä',
   'preview.zoomReset': 'Palauta zoomaus 100 %:iin',

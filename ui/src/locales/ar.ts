@@ -71,7 +71,7 @@ const dict: Translations = {
   'crop.clearButton': 'مسح التحديد',
 
   'preview.eyebrow': 'معاينة',
-  'preview.empty': 'أفلت صورة أعلاه لرؤيتها هنا كفن ASCII.',
+  'preview.empty': 'لا توجد صورة بعد.',
   'preview.zoomOut': 'تصغير',
   'preview.zoomIn': 'تكبير',
   'preview.zoomReset': 'إعادة ضبط التكبير إلى 100٪',
