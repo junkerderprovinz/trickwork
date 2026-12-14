@@ -10,7 +10,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const tokens = readFileSync(new URL('../../node_modules/@glimstone/core/tokens.css', import.meta.url), 'utf8')
+const pinned = readFileSync(new URL('../../node_modules/@glimstone/core/tokens.css', import.meta.url), 'utf8')
+const art = readFileSync(new URL('./glimstone-art.css', import.meta.url), 'utf8')
+const tokens = pinned + art
 const style = readFileSync(new URL('./style.css', import.meta.url), 'utf8')
 
 const LEVELS = ['wild', 'off', 'storm'] as const
@@ -54,5 +56,32 @@ describe('motion levels', () => {
     for (const css of [tokens, style]) {
       expect(css).not.toMatch(/data-motion=['"]subtle['"]/)
     }
+  })
+})
+
+describe('the picture engine', () => {
+  it('is loaded right after the tokens', () => {
+    expect(style).toMatch(/^@import '@glimstone\/core\/tokens\.css';\s+@import '\.\/glimstone-art\.css';/)
+  })
+
+  it('answers every art dial at every level', () => {
+    const lively = [...declared(art, ":root[data-motion='wild']")].sort()
+    expect(lively.length).toBeGreaterThanOrEqual(6)
+    for (const level of [':root', ":root[data-motion='off']", ":root[data-motion='storm']"]) {
+      expect([...declared(art, level)].sort(), level).toEqual(lively)
+    }
+  })
+
+  it('paints every colour role the pictures use', () => {
+    const pictures = Object.values(import.meta.glob<string>('./art/*.svg', { query: '?raw', import: 'default', eager: true }))
+    const roles = new Set(pictures.flatMap((svg) => [...svg.matchAll(/glim-art-(?:fill|stroke)-[a-z-]+/g)].map((m) => m[0])))
+    expect(roles.size).toBeGreaterThan(0)
+    for (const role of roles) expect(art, role).toMatch(new RegExp(`\\.${role} \\{`))
+  })
+
+  it('moves a picture only where the system allows motion', () => {
+    const gate = art.search(/@media \(prefers-reduced-motion: no-preference\) \{\s*\/\*/)
+    expect(gate).toBeGreaterThan(0)
+    expect(art.slice(0, gate)).not.toMatch(/animation:/)
   })
 })

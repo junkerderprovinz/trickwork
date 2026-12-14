@@ -1,4 +1,5 @@
 @import '@glimstone/core/tokens.css';
+@import './glimstone-art.css';
 
 /* The language picker's flags as drawings, since Windows' emoji font has none
    and shows two letters instead. */
@@ -376,6 +377,14 @@ body {
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+/* The pictures stand on cards and wells, where the stone of a body nearly meets
+   the ground in the dark. Their stone leans toward the text colour, lighter on a
+   dark ground and darker on a light one. */
+.glim-empty-art .glim-art {
+  --art-stone: color-mix(in oklab, var(--stone-surface3), var(--stone-text) 20%);
+  --art-stone-shade: color-mix(in oklab, var(--art-stone) 62%, var(--art-deep));
 }
 
 /* The drop zone: a centred picture over the label, filling the height of its
