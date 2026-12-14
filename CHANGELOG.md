@@ -2,6 +2,22 @@
 
 All notable changes to TrickWork are documented here.
 
+## 1.8.6 - 2026-12-14
+
+TrickWork 1.8.6 gives every empty panel a picture in GlimStone's house style.
+
+### 🎨 Design
+
+- The drop zone shows a framed photo with a yellow plus instead of the small line icon.
+- While Crop, Preview, Queue and History are empty, each shows a picture of what is missing: the photo between two crop corners, the photo built from character cells like the ASCII output, a stack of empty frames, and a sheet with a clock.
+- The pictures paint themselves in, and their yellow accent keeps floating gently. They follow the Animations setting and stand still when animations are off or the system asks for reduced motion.
+- The empty preview says only "No image yet." in all 26 languages.
+- The README and the manual show the new drop zone in their pictures.
+
+### ⚡ Improved
+
+- The container builds on fresh Node.js 24 and Go 1.27 base images, and the desktop app uses golang.org/x/sys 0.51.0.
+
 ## 1.8.5 - 2026-12-11
 
 TrickWork 1.8.5 fixes a crash of the AppImage on newer Linux systems and follows GlimStone 5.1.2. Its installer and uninstaller come from PommelPorter 1.3.2.
