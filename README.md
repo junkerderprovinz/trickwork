@@ -118,27 +118,24 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 <p><a id="3-what-it-looks-like" href="#3-what-it-looks-like"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-looks-like-dark.svg"><img src=".github/assets/sections/3-what-it-looks-like.svg" alt="3. What it looks like" width="100%"></picture></a></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/container.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/container-light.png" alt="TrickWork in the browser with a knight on horseback as ASCII art, next to the filters for levels, brightness, contrast and sharpening" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/container.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/container-light.png" alt="TrickWork in the browser with a knight on horseback as ASCII art, next to the filters for levels, brightness, contrast and sharpening" width="100%"></picture><br>
+  Load a picture in your browser, move the sliders and watch it change into ASCII art.
+</p>
 
-### Any picture as ASCII art, right in your browser
+<br><br>
 
-TrickWork runs in Docker, on Unraid or any other host. Load a picture, move the sliders and watch it change.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-light.png" alt="The TrickWork desktop app with a heraldic lion as ASCII art and the filter sliders beside it" width="100%"></picture><br>
+  The same TrickWork is there as an app for Windows, macOS and Linux.
+</p>
 
-<br>
+<br><br>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-light.png" alt="The TrickWork desktop app with a heraldic lion as ASCII art and the filter sliders beside it" width="100%"></picture></p>
-
-### No command line. Just sliders.
-
-The same TrickWork is there as an app for Windows, macOS and Linux.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-settings.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-settings-light.png" alt="The Look settings of TrickWork with language, theme, ground tone, shape, lighting, icons, animations, labels and layout" width="100%"></picture></p>
-
-### Your colours, your corners
-
-Choose the shape, the theme and the accent you like. TrickWork speaks 26 languages.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-settings.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/trickwork/main/.github/assets/screenshots/desktop-settings-light.png" alt="The Look settings of TrickWork with language, theme, ground tone, shape, lighting, icons, animations, labels and layout" width="100%"></picture><br>
+  Choose the shape, the theme and the accent you like.
+</p>
 
 <br>
 
