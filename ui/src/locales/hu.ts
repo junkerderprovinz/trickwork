@@ -241,7 +241,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'Támogatás kriptóval',
   'about.donateAppeal': 'Dobj egy érmét a lovagodnak: fedezi a költségek egy részét, és életben tartja a projektet. Minden, amit készítek, ingyenes és reklámmentes.',
-  'about.cryptoIntro': 'Válassz pénznemet és hálózatot, majd olvasd be a kódot vagy másold ki a címet.',
   'about.cryptoNetworks': 'Hálózatok',
   'about.cryptoNoTag': 'Nem kell sem destination tag, sem memo.',
   'about.coffeeIntro': 'A fizetés a Buy Me a Coffee-n keresztül történik. Nem kell hozzá fiók.',

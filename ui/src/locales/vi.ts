@@ -241,7 +241,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'Ủng hộ bằng tiền mã hoá',
   'about.donateAppeal': 'Tung một đồng xu cho hiệp sĩ của bạn: nó trang trải một phần chi phí và giữ cho dự án tiếp tục sống. Mọi thứ tôi làm đều miễn phí và không có quảng cáo.',
-  'about.cryptoIntro': 'Chọn một loại tiền và một mạng, rồi quét mã hoặc sao chép địa chỉ.',
   'about.cryptoNetworks': 'Mạng',
   'about.cryptoNoTag': 'Không cần destination tag hay memo.',
   'about.coffeeIntro': 'Thanh toán diễn ra qua Buy Me a Coffee. Bạn không cần tài khoản.',
