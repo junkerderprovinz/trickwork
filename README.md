@@ -28,7 +28,7 @@ render correctly instead of looking stretched or squashed.<br>
 <br>
 Ships two ways from one shared TypeScript/Canvas core, so the desktop app and the self-hosted container are
 always pixel-for-pixel the same tool: a <b>desktop app</b> for Windows, macOS and Linux (via Wails) and a
-<b>self-hosted Docker container</b> (with an Unraid Community Applications template). Stateless: no
+<b>self-hosted Docker container</b>. Stateless: no
 database, no accounts, nothing to configure beyond the port.
 </p>
 
