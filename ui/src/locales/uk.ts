@@ -241,7 +241,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'Підтримати криптовалютою',
   'about.donateAppeal': 'Кинь монету своєму лицарю: вона покриває частину витрат і тримає проєкт живим. Усе, що я роблю, безкоштовне й без реклами.',
-  'about.cryptoIntro': 'Обери валюту та мережу, потім скануй код або скопіюй адресу.',
   'about.cryptoNetworks': 'Мережі',
   'about.cryptoNoTag': 'Ані destination tag, ані memo не потрібні.',
   'about.coffeeIntro': 'Оплата проходить через Buy Me a Coffee. Обліковий запис не потрібен.',

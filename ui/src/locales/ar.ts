@@ -240,7 +240,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'التبرّع بالعملات المشفّرة',
   'about.donateAppeal': 'ألقِ عملة لفارسك: فهي تغطي جزءًا من التكاليف وتبقي المشروع حيًا. كل ما أصنعه مجاني ولا يعرض إعلانات.',
-  'about.cryptoIntro': 'اختر العملة الرقمية والشبكة، ثم امسح الرمز أو انسخ العنوان.',
   'about.cryptoNetworks': 'الشبكات',
   'about.cryptoNoTag': 'لا حاجة إلى Destination Tag ولا إلى Memo.',
   'about.coffeeIntro': 'يتم الدفع عبر Buy Me a Coffee. لا تحتاج إلى حساب.',

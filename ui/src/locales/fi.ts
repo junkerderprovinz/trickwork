@@ -241,7 +241,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'Lahjoita kryptolla',
   'about.donateAppeal': 'Heitä ritarillesi kolikko: se kattaa osan kuluista ja pitää projektin hengissä. Kaikki, mitä teen, on ilmaista ja mainoksetonta.',
-  'about.cryptoIntro': 'Valitse valuutta ja verkko, skannaa sitten koodi tai kopioi osoite.',
   'about.cryptoNetworks': 'Verkot',
   'about.cryptoNoTag': 'Destination tagia tai memoa ei tarvita.',
   'about.coffeeIntro': 'Maksu hoidetaan Buy Me a Coffeen kautta. Et tarvitse tiliä.',

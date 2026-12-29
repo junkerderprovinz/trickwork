@@ -234,13 +234,19 @@ body {
 
 /* Settings is a column, roomier than the dense Convert cards: it is read, not
    glanced at mid-drag. It grows from the App card's desktop row of four button
-   places, 48rem, to 64rem where the window has the room, and the tabs span it.
-   The first card keeps the one vertical rhythm below the tabs. */
+   places, 48rem, to 64rem where the window has the room. The tab strip is as
+   wide as its tabs and stands centred above the cards. The first card keeps the
+   one vertical rhythm below the tabs. */
 .settings-view {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
   max-width: 64rem;
+}
+
+.settings-tabs {
+  display: flex;
+  justify-content: center;
 }
 
 .settings-cards {

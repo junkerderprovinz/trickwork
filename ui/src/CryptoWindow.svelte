@@ -43,8 +43,6 @@
   onCopy={copy}
   text={{
     title: tr('about.cryptoTitle'),
-    appeal: tr('about.donateAppeal'),
-    intro: tr('about.cryptoIntro'),
     networks: tr('about.cryptoNetworks'),
     copyLabel: tr('common.copy'),
     closeLabel: tr('common.close'),

@@ -240,7 +240,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'תרומה בקריפטו',
   'about.donateAppeal': 'השלך מטבע לאביר שלך: הוא מכסה חלק מהעלויות ושומר על הפרויקט בחיים. כל מה שאני בונה חינמי ובלי פרסומות.',
-  'about.cryptoIntro': 'בחר מטבע דיגיטלי ורשת, ואז סרוק את הקוד או העתק את הכתובת.',
   'about.cryptoNetworks': 'רשתות',
   'about.cryptoNoTag': 'אין צורך ב-destination tag ולא ב-memo.',
   'about.coffeeIntro': 'התשלום מתבצע דרך Buy Me a Coffee. לא צריך חשבון.',

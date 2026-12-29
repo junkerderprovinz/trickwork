@@ -241,7 +241,6 @@ const dict: Translations = {
   'about.paypal': 'PayPal',
   'about.cryptoTitle': 'Doar com cripto',
   'about.donateAppeal': 'Atira uma moeda ao teu cavaleiro: cobre parte dos custos e mantém o projeto vivo. Tudo o que faço é gratuito e sem anúncios.',
-  'about.cryptoIntro': 'Escolhe uma criptomoeda e uma rede, depois lê o código ou copia o endereço.',
   'about.cryptoNetworks': 'Redes',
   'about.cryptoNoTag': 'Não são precisos destination tag nem memo.',
   'about.coffeeIntro': 'O pagamento é feito através do Buy Me a Coffee. Não precisas de conta.',
