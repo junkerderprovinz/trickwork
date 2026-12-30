@@ -21,7 +21,7 @@
 // ignored by git, so a build leaves the tree as it found it.
 
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -139,6 +139,16 @@ function writeWindowsVersion() {
   writeFileSync(join(desktop, 'build', 'windows', 'info.json'), JSON.stringify(info, null, '\t') + '\n')
 }
 
+// The Components card names the installer on Windows and Linux; a Mac gets a
+// disk image.
+function pommelPorterVersion() {
+  const mod = readFileSync(join(desktop, 'installer', 'go.mod'), 'utf8')
+  const found = /github\.com\/junkerderprovinz\/pommelporter (v\S+)/.exec(mod)
+  if (!found) throw new Error('desktop/installer/go.mod names no PommelPorter release')
+  return found[1]
+}
+const shipsInstaller = `-X main.pommelPorter=${pommelPorterVersion()}`
+
 console.log(`building TrickWork ${version || 'dev'}`)
 
 // One fixed string through a shell: Node refuses to spawn npm's .cmd without a
@@ -178,7 +188,7 @@ if (process.platform === 'win32') {
   ])
   const exe = join(bin, 'TrickWork.exe')
   try {
-    goBuild(exe, { goos: 'windows', goarch: arch, cgo: '0', tags: tags(), ldflags: '-H windowsgui' })
+    goBuild(exe, { goos: 'windows', goarch: arch, cgo: '0', tags: tags(), ldflags: `-H windowsgui ${shipsInstaller}` })
   } finally {
     // Go links every .syso in the package, and one left behind would end up in
     // the next build for the other architecture.
@@ -218,7 +228,7 @@ if (process.platform === 'win32') {
 } else {
   // GTK 3 and WebKitGTK 4.1, which every current distribution ships and which
   // the builds before this one already needed.
-  goBuild(join(bin, 'TrickWork'), { goos: 'linux', goarch: arch, cgo: '1', tags: tags(',gtk3') })
+  goBuild(join(bin, 'TrickWork'), { goos: 'linux', goarch: arch, cgo: '1', tags: tags(',gtk3'), ldflags: shipsInstaller })
   if (installer) {
     buildInstaller(join(bin, 'TrickWork'), { goos: 'linux', cgo: '1', tags: 'gtk3' })
   }

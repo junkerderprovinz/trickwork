@@ -1,7 +1,6 @@
 <script lang="ts">
   import { Button, InfoBubble } from '@glimstone/svelte'
   import { runUpdateCheck, updateFace, updateStage, versionLink, type UpdateCheck, type UpdateVerdict } from '@glimstone/core'
-  import { GLIMSTONE_REPO, GLIMSTONE_VERSION } from '@glimstone/core/version'
   import { svgSnippet, tr } from './live.svelte'
   import { REPO } from './donate'
   import { iconInfo, iconUpdate } from './icons'
@@ -12,17 +11,12 @@
   import { isDesktop, isFlatpak } from './wails'
   import { openExternal, openWindow } from './windows.svelte'
 
-  // The first card of the Info tab: every version TrickWork is made of, the
-  // release notes and the update check.
+  // The first card of the Info tab: TrickWork's version, the release notes and
+  // the update check.
   const LATEST = 'https://api.github.com/repos/junkerderprovinz/trickwork/releases/latest'
 
-  // GlimStone folds its patch tags into the next minor, so its number opens the
-  // newest release. Only the number is a link: the name in front of it is not a
-  // destination.
-  const rows = [
-    { name: 'TrickWork', ...versionLink({ name: 'TrickWork', version: APP_VERSION, repoUrl: REPO }) },
-    { name: 'GlimStone', ...versionLink({ name: 'GlimStone', version: GLIMSTONE_VERSION, repoUrl: GLIMSTONE_REPO, latest: true }) },
-  ]
+  // Only the number is a link: the name in front of it is not a destination.
+  const app = versionLink({ name: 'TrickWork', version: APP_VERSION, repoUrl: REPO })
 
   // A failure says why in a toast; a newer release says where to get it.
   async function newerReleases(): Promise<number> {
@@ -75,12 +69,10 @@
   <InfoBubble tip={tr('info.versionHint')} />
 </div>
 <ul class="version-rows">
-  {#each rows as row (row.name)}
-    <li class="version-row">
-      <span class="version-names"><span class="version-name">{row.name}</span></span>
-      <a class="version-number glim-num" href={row.href} target="_blank" rel="noreferrer noopener" onclick={(event) => open(event, row.href ?? '')}>{row.shown}</a>
-    </li>
-  {/each}
+  <li class="version-row">
+    <span class="version-names"><span class="version-name">TrickWork</span></span>
+    <a class="version-number glim-num" href={app.href} target="_blank" rel="noreferrer noopener" onclick={(event) => open(event, app.href ?? '')}>{app.shown}</a>
+  </li>
 </ul>
 <div class="version-actions">
   <Button label={tr('info.releaseNotes')} labelKey={null} glyph={svgSnippet(iconInfo())} tone="subtle" onClick={() => openWindow(NotesWindow, {})} />

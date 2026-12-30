@@ -76,6 +76,16 @@ func (a *App) InstallLanguage() string {
 	return installLanguage()
 }
 
+// pommelPorter is the version of the installer the build ships with, which
+// scripts/desktop.mjs sets where there is one.
+var pommelPorter string
+
+// Installer is the PommelPorter release for the Components card, or "" for a
+// build without an installer.
+func (a *App) Installer() string {
+	return pommelPorter
+}
+
 // ServiceShutdown takes the swap lock and keeps it, so a swap under way
 // finishes and none starts while the program exits.
 func (a *App) ServiceShutdown() error {

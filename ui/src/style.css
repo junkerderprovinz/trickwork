@@ -1172,8 +1172,8 @@ button:active:not(:disabled) {
   color: var(--stone-text-sub);
 }
 
-/* The Version card: a row per version, the name at the start and the number,
-   a link to its release, at the end. */
+/* The Version and Components cards: a row per version, the name at the start
+   and the number, a link to its release, at the end. */
 .version-rows {
   list-style: none;
   margin: 0;

@@ -754,12 +754,12 @@ test('the Help card sends people to GitHub or Discord and opens the server invit
   expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened)).toEqual(['https://discord.gg/sZCnbuY2CH'])
 })
 
-test('the Info tab holds Version, Help and About, and Release notes opens the running version', async ({ page }) => {
+test('the Info tab holds Version, Components, Help and About, and Release notes opens the running version', async ({ page }) => {
   await page.goto('/')
   await settingsButton(page).click()
   await settingsTab(page, 'Info').click()
   const titles = page.locator('.settings-card:visible .eyebrow-row .glim-eyebrow, .settings-card:visible > .glim-eyebrow')
-  await expect(titles).toHaveText(['Version', 'Help', 'About TrickWork'])
+  await expect(titles).toHaveText(['Version', 'Components', 'Help', 'About TrickWork'])
   const numbers = page.locator('.version-number')
   await expect(numbers).toHaveCount(2)
   await expect(numbers.first()).toHaveAttribute('href', /trickwork\/releases\/tag\/v\d+\.\d+\.\d+$/)
@@ -878,6 +878,7 @@ export const Call = {
     if (name === 'main.App.AutoUpdate') return w.__stored
     if (name === 'main.App.Flatpak') return w.__flatpak
     if (name === 'main.App.SystemAccent') return w.__accent
+    if (name === 'main.App.Installer') return 'v1.3.5'
     if (name === 'main.App.SetAutoUpdate') {
       w.__calls.push(args[0])
       if (w.__refuse) throw new Error('read-only')
@@ -995,6 +996,17 @@ test('the desktop offers its system colour first among the accents and keeps it 
   await expect(system).toHaveAttribute('aria-checked', 'true')
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--accent').toLowerCase())).toBe('#3366cc')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('glim-appearance') ?? '{}').accent)).toBe('system')
+})
+
+test('the desktop app lists its installer in the Components card', async ({ page }) => {
+  await fakeDesktop(page, true)
+  await page.goto(DESKTOP)
+  await settingsButton(page).click()
+  await settingsTab(page, 'Info').click()
+
+  const rows = page.locator('.version-row', { has: page.locator('.glim-info-icon') })
+  await expect(rows).toContainText(['PommelPorter', 'GlimStone'])
+  await expect(rows.first().locator('.version-number')).toHaveAttribute('href', 'https://github.com/junkerderprovinz/pommelporter/releases/latest')
 })
 
 test('a refused save puts the switch back and says so in a toast', async ({ page }) => {

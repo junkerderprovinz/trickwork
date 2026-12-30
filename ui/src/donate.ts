@@ -20,6 +20,7 @@ export const PAYPAL_GIVING = {
 }
 
 export const REPO = 'https://github.com/junkerderprovinz/trickwork'
+export const POMMELPORTER_REPO = 'https://github.com/junkerderprovinz/pommelporter'
 /** The invite to TrickWork's forum on the house Discord server. */
 export const DISCORD = 'https://discord.gg/sZCnbuY2CH'
 

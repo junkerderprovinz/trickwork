@@ -25,6 +25,7 @@
   import { listenForUpdates } from './updates'
   import AppPanel from './AppPanel.svelte'
   import VersionCard from './VersionCard.svelte'
+  import ComponentsCard from './ComponentsCard.svelte'
   import HelpCard from './HelpCard.svelte'
   import AboutPanel from './AboutPanel.svelte'
   import { isDesktop } from './wails'
@@ -61,7 +62,7 @@
       case 'app':
         return [cards.app]
       case 'info':
-        return [cards.version, cards.help, cards.about]
+        return [cards.version, cards.components, cards.help, cards.about]
     }
   }
 
@@ -174,10 +175,11 @@
         <Section hue={1} extra="settings-card" bind:el={cards.colours}><ColoursCard /></Section>
         <Section hue={0} extra="settings-card" bind:el={cards.app}><AppPanel /></Section>
         <!-- The Info tab is GlimStone's Info tile, last in Settings: Version,
-             Help and About, in that order. -->
+             Components, Help and About, in that order. -->
         <Section hue={0} extra="settings-card" bind:el={cards.version}><VersionCard /></Section>
-        <Section hue={1} extra="settings-card" bind:el={cards.help}><HelpCard {store} /></Section>
-        <Section hue={2} extra="settings-card" bind:el={cards.about}><AboutPanel /></Section>
+        <Section hue={1} extra="settings-card" bind:el={cards.components}><ComponentsCard /></Section>
+        <Section hue={2} extra="settings-card" bind:el={cards.help}><HelpCard {store} /></Section>
+        <Section hue={3} extra="settings-card" bind:el={cards.about}><AboutPanel /></Section>
       </div>
     </div>
   </div>
